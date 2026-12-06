@@ -33,11 +33,11 @@ const BASIC_OCLL: Row[] = [
 ]
 
 const BASIC_PLL: Row[] = [
-  ['Aa', "x R' U R' D2 R U' R' D2 R2 x'"],
-  ['Ab', "x R2 D2 R U R' D2 R U' R x'"],
-  ['E', "x' R U' R' D R U R' D' R U R' D R U' R' D' x"],
-  ['Ua', "R U' R U R U R U' R' U' R2"],
-  ['Ub', "R2 U R U R' U' R' U' R' U R'"],
+  ['Aa', "x L2 D2 L' U' L D2 L' U L' x'"],
+  ['Ab', "x L U' L D2 L' U L D2 L2 x'"],
+  ['E', "x' L' U L D' L' U' L D L' U' L D' L' U L D x"],
+  ['Ua', "M2 U M U2 M' U M2"],
+  ['Ub', "M2 U' M U2 M' U' M2"],
   ['H', 'M2 U M2 U2 M2 U M2'],
   ['Z', "M' U M2 U M2 U M' U2 M2"],
 ]
@@ -150,9 +150,9 @@ const OLL_ROWS: Row[] = [
 ]
 
 const PLL_ROWS: Row[] = [
-  ['Aa', "x R' U R' D2 R U' R' D2 R2 x'"],
-  ['Ab', "x R2 D2 R U R' D2 R U' R x'"],
-  ['E', "x' R U' R' D R U R' D' R U R' D R U' R' D' x"],
+  ['Aa', "x L2 D2 L' U' L D2 L' U L' x'"],
+  ['Ab', "x L U' L D2 L' U L D2 L2 x'"],
+  ['E', "x' L' U L D' L' U' L D L' U' L D' L' U L D x"],
   ['F', "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R"],
   ['Ga', "R2 U R' U R' U' R U' R2 D U' R' U R D'"],
   ['Gb', "R' U' R U D' R2 U R' U R U' R U' R2 D"],
@@ -162,12 +162,12 @@ const PLL_ROWS: Row[] = [
   ['Ja', "x R2 F R F' R U2 r' U r U2 x'"],
   ['Jb', "R U R' F' R U R' U' R' F R2 U' R'"],
   ['Na', "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"],
-  ['Nb', "R' U R U' R' F' U' F R U R' F R' F' R U' R"],
+  ['Nb', "r' D' F r U' r' F' D r2 U r' U' r' F r F'"],
   ['Ra', "R U' R' U' R U R D R' U' R D' R' U2 R'"],
   ['Rb', "R' U2 R U2 R' F R U R' U' R' F' R2"],
   ['T', "R U R' U' R' F R2 U' R' U' R U R' F'"],
-  ['Ua', "R U' R U R U R U' R' U' R2"],
-  ['Ub', "R2 U R U R' U' R' U' R' U R'"],
+  ['Ua', "M2 U M U2 M' U M2"],
+  ['Ub', "M2 U' M U2 M' U' M2"],
   ['V', "R' U R' U' y R' F' R2 U' R' U R' F R F"],
   ['Y', "F R U' R' U' R U R' F' R U R' U' R' F R F'"],
   ['Z', "M' U M2 U M2 U M' U2 M2"],

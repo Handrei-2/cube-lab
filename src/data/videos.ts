@@ -2,10 +2,28 @@ import type { AlgCase } from '../types/cube'
 
 /**
  * Vídeos padrão por caso (id do caso -> URL do YouTube ou .mp4).
- * Cole aqui os links dos vídeos de fingertricks do J Perm, ou use o campo
- * "Vídeo" dentro do modal (fica salvo no localStorage e entra no backup).
+ * Já mapeados: clipes de OLL/PLL do 3x3 em public/videos. Para outros casos, cole aqui
+ * o link do vídeo ou use o campo "Vídeo" dentro do modal (fica salvo no localStorage e entra no backup).
  */
-export const VIDEOS: Record<string, string> = {}
+const base = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/')
+const clip = (name: string) => `${base}videos/${name}.mp4`
+
+const PLL_CLIPS = ['aa', 'ab', 'e', 'f', 'ga', 'gb', 'gc', 'gd', 'h', 'ja', 'jb', 'na', 'nb', 'ra', 'rb', 't', 'ua', 'ub', 'v', 'y', 'z']
+const PLL_BASIC = ['aa', 'ab', 'e', 'ua', 'ub', 'h', 'z']
+/** 2-Look OCLL: nome do caso -> número do OLL completo */
+const OCLL_TO_OLL: Record<string, number> = { sune: 27, 'anti-sune': 26, h: 21, pi: 22, u: 23, t: 24, l: 25 }
+
+function buildVideos(): Record<string, string> {
+  const v: Record<string, string> = {}
+  for (const c of PLL_CLIPS) v[`3x3:advanced:pll:${c}`] = clip(`pll-${c}`)
+  for (const c of PLL_BASIC) v[`3x3:basic:pll-2-look:${c}`] = clip(`pll-${c}`)
+  for (let n = 1; n <= 57; n++) v[`3x3:advanced:oll:oll-${String(n).padStart(2, '0')}`] = clip(`oll-${String(n).padStart(2, '0')}`)
+  for (const [k, n] of Object.entries(OCLL_TO_OLL)) v[`3x3:basic:oll-ocll:${k}`] = clip(`oll-${String(n).padStart(2, '0')}`)
+  v['3x3:basic:oll-cruz:linha'] = clip('oll-45')
+  return v
+}
+
+export const VIDEOS: Record<string, string> = buildVideos()
 
 /** Converte uma URL do YouTube em URL de embed; devolve null se não for YouTube. */
 export function youtubeEmbed(url: string): string | null {

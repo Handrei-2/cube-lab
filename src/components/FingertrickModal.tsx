@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import TwistyView from './TwistyView'
+import TwistyView, { stickeringFor } from './TwistyView'
 import { invertAlg, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, Hand } from '../types/cube'
 import { isDirectVideo, jpermLinks, youtubeEmbed } from '../data/videos'
@@ -20,14 +20,6 @@ const HAND_STYLE: Record<Hand, string> = {
   R: 'border-sky-400/60 text-sky-300',
   L: 'border-violet-400/60 text-violet-300',
   Both: 'border-zinc-400/60 text-zinc-300',
-}
-
-function stickeringFor(c: AlgCase): string | undefined {
-  if (c.puzzle !== '3x3') return undefined
-  if (c.category.startsWith('OLL')) return 'OLL'
-  if (c.category.startsWith('PLL')) return 'PLL'
-  if (c.category.startsWith('F2L')) return 'F2L'
-  return undefined
 }
 
 const btn =
@@ -197,7 +189,7 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
                     allowFullScreen
                   />
                 ) : (
-                  <video src={videoUrl} controls className="size-full" />
+                  <video src={videoUrl} controls loop muted autoPlay playsInline className="size-full" />
                 )}
               </div>
               <button className="text-xs text-muted hover:text-bad" onClick={() => onSaveVideo('')}>

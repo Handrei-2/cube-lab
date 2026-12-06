@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { TwistyPlayer } from 'cubing/twisty'
+import type { AlgCase } from '../types/cube'
 
 interface Props {
   /** valor do puzzle do cubing.js: 3x3x3, 2x2x2, skewb, pyraminx, megaminx, square1 */
   puzzle: string
   alg?: string
   setupAlg?: string
-  visualization?: '2D' | '3D'
+  visualization?: '2D' | '3D' | 'experimental-2D-LL'
   stickering?: string
   height?: number
 }
@@ -26,6 +27,7 @@ export default function TwistyView({ puzzle, alg = '', setupAlg = '', visualizat
       visualization,
       controlPanel: 'none',
       background: 'none',
+      hintFacelets: 'none',
       experimentalSetupAlg: setupAlg,
       alg,
       experimentalStickering: (stickering ?? 'full') as never,
@@ -52,4 +54,13 @@ export default function TwistyView({ puzzle, alg = '', setupAlg = '', visualizat
   }, [alg, setupAlg, stickering, puzzle, visualization, height])
 
   return <div ref={host} style={{ width: '100%', height }} />
+}
+
+/** Stickering do cubing.js para destacar só as peças relevantes do caso (3x3). */
+export function stickeringFor(c: AlgCase): string | undefined {
+  if (c.puzzle !== '3x3') return undefined
+  if (c.category.startsWith('OLL')) return 'OLL'
+  if (c.category.startsWith('PLL')) return 'PLL'
+  if (c.category.startsWith('F2L')) return 'F2L'
+  return undefined
 }

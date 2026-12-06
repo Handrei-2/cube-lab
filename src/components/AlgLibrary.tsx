@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { METHOD_LABEL, UNVERIFIED, getAlgs, getCategories } from '../data'
 import { VIDEOS } from '../data/videos'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { STORAGE_KEYS } from '../utils/backup'
-import { puzzleMeta } from '../types/cube'
+import { invertAlg, puzzleMeta } from '../types/cube'
 import type { AlgCase, Level, PuzzleId } from '../types/cube'
 import FingertrickModal from './FingertrickModal'
+import TwistyView, { stickeringFor } from './TwistyView'
 
 interface Props {
   puzzle: PuzzleId
@@ -18,6 +19,42 @@ type Status = 'all' | 'mastered' | 'pending'
 
 const chip = (on: boolean) =>
   `rounded-md border px-3 py-1.5 text-sm transition-colors ${on ? 'border-accent bg-accent/10 text-accent' : 'border-line bg-raise text-ink hover:border-zinc-500'}`
+
+
+/** Miniatura do caso; só monta o player quando o card aparece na tela. */
+function CaseThumb({ c }: { c: AlgCase }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSeen(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '200px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const ll = c.puzzle === '3x3' && (c.category.startsWith('OLL') || c.category.startsWith('PLL'))
+  return (
+    <div ref={ref} className="h-[130px] overflow-hidden rounded-md border border-line bg-bg">
+      {seen && (
+        <TwistyView
+          puzzle={puzzleMeta(c.puzzle).twisty}
+          setupAlg={invertAlg(c.alg)}
+          visualization={ll ? 'experimental-2D-LL' : '2D'}
+          stickering={stickeringFor(c)}
+          height={130}
+        />
+      )}
+    </div>
+  )
+}
 
 export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
   const [level, setLevel] = useState<Level>('basic')
@@ -133,6 +170,9 @@ export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
                     aria-label={`Marcar ${c.name} como dominado`}
                     className="mt-1 size-4 accent-[#7dd3a8]"
                   />
+                </div>
+                <div className="mt-3">
+                  <CaseThumb c={c} />
                 </div>
                 <p className="mt-3 flex-1 break-words font-mono text-sm leading-relaxed">{c.alg}</p>
                 <button className="mt-4 rounded-md border border-line bg-raise px-3 py-1.5 text-sm hover:border-zinc-500" onClick={() => setOpenId(c.id)}>
