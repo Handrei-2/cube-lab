@@ -54,10 +54,6 @@ input[type="range"] {
   accent-color: var(--color-accent);
 }
 
-twisty-player {
-  display: block;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

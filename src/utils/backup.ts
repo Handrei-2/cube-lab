@@ -2,6 +2,7 @@ export const STORAGE_KEYS = {
   solves: 'cubelab_solves_v1',
   mastered: 'cubelab_mastered_v1',
   drills: 'cubelab_drills_v1',
+  videos: 'cubelab_videos_v1',
 } as const
 
 interface BackupFile {
@@ -23,6 +24,7 @@ function readKey(key: string): unknown {
 export function exportBackupJson(): void {
   const data: Record<string, unknown> = {}
   for (const key of Object.values(STORAGE_KEYS)) data[key] = readKey(key)
+  if (Array.isArray(data[STORAGE_KEYS.videos])) data[STORAGE_KEYS.videos] = {}
   const payload: BackupFile = { app: 'cubelab-studio', version: 1, exportedAt: new Date().toISOString(), data }
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
@@ -63,5 +65,7 @@ export async function importBackupJson(file: File): Promise<ImportSummary> {
   window.localStorage.setItem(STORAGE_KEYS.solves, JSON.stringify(solves))
   window.localStorage.setItem(STORAGE_KEYS.mastered, JSON.stringify(mastered))
   window.localStorage.setItem(STORAGE_KEYS.drills, JSON.stringify(drills))
+  const videos = (data as Record<string, unknown>)[STORAGE_KEYS.videos]
+  if (videos && typeof videos === 'object' && !Array.isArray(videos)) window.localStorage.setItem(STORAGE_KEYS.videos, JSON.stringify(videos))
   return { solves: solves.length, mastered: mastered.length, drills: drills.length }
 }

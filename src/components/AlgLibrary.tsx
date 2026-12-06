@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { METHOD_LABEL, UNVERIFIED, getAlgs, getCategories } from '../data'
+import { VIDEOS } from '../data/videos'
+import { useLocalStorage } from '../hooks/useLocalStorage'
+import { STORAGE_KEYS } from '../utils/backup'
 import { puzzleMeta } from '../types/cube'
 import type { AlgCase, Level, PuzzleId } from '../types/cube'
 import FingertrickModal from './FingertrickModal'
@@ -22,6 +25,7 @@ export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
   const [openId, setOpenId] = useState<string | null>(null)
+  const [videos, setVideos] = useLocalStorage<Record<string, string>>(STORAGE_KEYS.videos, {})
 
   const all = useMemo(() => getAlgs(puzzle, level), [puzzle, level])
   const categories = useMemo(() => getCategories(puzzle, level), [puzzle, level])
@@ -141,7 +145,10 @@ export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
       )}
 
       {open && (
-        <FingertrickModal alg={open} mastered={masteredSet.has(open.id)} onToggleMastered={() => toggle(open.id)} onClose={() => setOpenId(null)} />
+        <FingertrickModal alg={open} mastered={masteredSet.has(open.id)} onToggleMastered={() => toggle(open.id)} onClose={() => setOpenId(null)}
+          videoUrl={videos[open.id] ?? VIDEOS[open.id]}
+          onSaveVideo={(url) => setVideos((prev) => { const next = { ...prev }; if (url) next[open.id] = url; else delete next[open.id]; return next })}
+        />
       )}
     </div>
   )

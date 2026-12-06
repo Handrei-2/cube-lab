@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import 'cubing/twisty'
+import TwistyView from './TwistyView'
 import { getAlgs, getCategories } from '../data'
 import { countTurns, invertAlg, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, DrillMode, DrillRecord, Level, PuzzleId } from '../types/cube'
@@ -230,15 +230,7 @@ function ExecMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillReco
       <aside className="space-y-3">
         {current && (
           <div className={card}>
-            <twisty-player
-              key={current.id}
-              puzzle={puzzleMeta(current.puzzle).twisty}
-              experimental-setup-alg={invertAlg(current.alg)}
-              visualization="3D"
-              control-panel="none"
-              background="none"
-              style={{ width: '100%', height: 240 }}
-            />
+            <TwistyView puzzle={puzzleMeta(current.puzzle).twisty} setupAlg={invertAlg(current.alg)} height={240} />
           </div>
         )}
         <div className={card}>
@@ -558,15 +550,7 @@ function ComboMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillRec
       <aside className="space-y-3">
         {picks && (
           <div className={card}>
-            <twisty-player
-              key={`${picks[0].id}${picks[1].id}`}
-              puzzle={puzzleMeta(puzzle).twisty}
-              experimental-setup-alg={invertAlg(`${picks[0].alg} ${picks[1].alg}`)}
-              visualization="3D"
-              control-panel="none"
-              background="none"
-              style={{ width: '100%', height: 240 }}
-            />
+            <TwistyView puzzle={puzzleMeta(puzzle).twisty} setupAlg={invertAlg(`${picks[0].alg} ${picks[1].alg}`)} height={240} />
           </div>
         )}
         <div className={card}>

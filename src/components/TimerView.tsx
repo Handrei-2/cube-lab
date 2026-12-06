@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { randomScrambleForEvent } from 'cubing/scramble'
-import 'cubing/twisty'
+import TwistyView from './TwistyView'
 import { puzzleMeta } from '../types/cube'
 import type { Penalty, PuzzleId, SolveRecord } from '../types/cube'
 import { computeStats, formatMs, formatSolve } from '../utils/stats'
@@ -443,15 +443,7 @@ export default function TimerView({ puzzle, solves, setSolves }: Props) {
             <div className="border-t border-line p-4">
               <p className="break-words font-mono text-sm text-muted">{selectedSolve.scramble || '(scramble indisponível)'}</p>
               {selectedSolve.scramble && (
-                <twisty-player
-                  key={selectedSolve.id}
-                  puzzle={puzzleMeta(selectedSolve.puzzle).twisty}
-                  experimental-setup-alg={selectedSolve.scramble}
-                  visualization="2D"
-                  control-panel="none"
-                  background="none"
-                  style={{ width: '100%', height: 200 }}
-                />
+                <TwistyView puzzle={puzzleMeta(selectedSolve.puzzle).twisty} setupAlg={selectedSolve.scramble} visualization="2D" height={200} />
               )}
             </div>
           )}
@@ -463,15 +455,7 @@ export default function TimerView({ puzzle, solves, setSolves }: Props) {
         <div className="rounded-lg border border-line bg-panel p-3">
           <h2 className="mb-2 text-sm font-medium text-muted">Estado embaralhado</h2>
           {scramble ? (
-            <twisty-player
-              key={`${puzzle}-${view}-${scramble}`}
-              puzzle={meta.twisty}
-              experimental-setup-alg={scramble}
-              visualization={view}
-              control-panel="none"
-              background="none"
-              style={{ width: '100%', height: 300 }}
-            />
+            <TwistyView puzzle={meta.twisty} setupAlg={scramble} visualization={view} height={300} />
           ) : (
             <div className="grid h-[300px] place-items-center text-sm text-muted">Gerando…</div>
           )}

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import 'cubing/twisty'
-import type { TwistyPlayer } from 'cubing/twisty'
+import TwistyView from './TwistyView'
 import { invertAlg, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, Hand } from '../types/cube'
+import { isDirectVideo, jpermLinks, youtubeEmbed } from '../data/videos'
 import { createMetronome } from '../utils/audio'
 import type { Metronome } from '../utils/audio'
 
@@ -11,6 +11,8 @@ interface Props {
   mastered: boolean
   onToggleMastered: () => void
   onClose: () => void
+  videoUrl?: string
+  onSaveVideo: (url: string) => void
 }
 
 const HAND_LABEL: Record<Hand, string> = { R: 'Mão direita', L: 'Mão esquerda', Both: 'Ambas as mãos' }
@@ -31,7 +33,8 @@ function stickeringFor(c: AlgCase): string | undefined {
 const btn =
   'rounded-md border border-line bg-raise px-3 py-1.5 text-sm text-ink transition-colors hover:border-zinc-500 disabled:hover:border-line'
 
-export default function FingertrickModal({ alg, mastered, onToggleMastered, onClose }: Props) {
+export default function FingertrickModal({ alg, mastered, onToggleMastered, onClose, videoUrl, onSaveVideo }: Props) {
+  const [videoDraft, setVideoDraft] = useState('')
   const moves = useMemo(() => parseMoves(alg.alg), [alg.alg])
   const setup = useMemo(() => invertAlg(alg.alg), [alg.alg])
   const [step, setStep] = useState(0)
@@ -41,7 +44,6 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
 
   const stepRef = useRef(0)
   const met = useRef<Metronome | null>(null)
-  const player = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     stepRef.current = step
@@ -80,12 +82,6 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
   useEffect(() => {
     met.current?.setBpm(bpm)
   }, [bpm])
-
-  // mostra o estado após o passo atual
-  useEffect(() => {
-    const p = player.current as unknown as TwistyPlayer | null
-    p?.jumpToEnd?.({ flash: false })
-  }, [step, view])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -136,18 +132,7 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
         <div className="grid gap-5 p-5 md:grid-cols-[320px_minmax(0,1fr)]">
           <div className="space-y-3">
             <div className="rounded-lg border border-line bg-panel p-2">
-              <twisty-player
-                ref={player}
-                key={`${alg.id}-${view}`}
-                puzzle={puzzleMeta(alg.puzzle).twisty}
-                experimental-setup-alg={setup}
-                alg={done}
-                experimental-stickering={stickering}
-                visualization={view}
-                control-panel="none"
-                background="none"
-                style={{ width: '100%', height: 280 }}
-              />
+              <TwistyView puzzle={puzzleMeta(alg.puzzle).twisty} setupAlg={setup} alg={done} stickering={stickering} visualization={view} height={280} />
             </div>
             <div className="flex gap-2">
               <button className={view === '2D' ? 'rounded-md border border-accent bg-accent/10 px-3 py-1.5 text-sm text-accent' : btn} onClick={() => setView('2D')}>
@@ -196,6 +181,61 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
             </div>
           </div>
         </div>
+
+        {/* vídeo de fingertricks */}
+        <section className="border-t border-line p-5">
+          <h3 className="mb-3 text-sm font-medium text-muted">Vídeo de fingertricks</h3>
+          {videoUrl && (youtubeEmbed(videoUrl) || isDirectVideo(videoUrl)) ? (
+            <div className="space-y-2">
+              <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-lg border border-line bg-black">
+                {youtubeEmbed(videoUrl) ? (
+                  <iframe
+                    src={youtubeEmbed(videoUrl) ?? ''}
+                    title={`Fingertricks ${alg.name}`}
+                    className="size-full"
+                    allow="accelerometer; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video src={videoUrl} controls className="size-full" />
+                )}
+              </div>
+              <button className="text-xs text-muted hover:text-bad" onClick={() => onSaveVideo('')}>
+                Remover vídeo deste caso
+              </button>
+            </div>
+          ) : (
+            <p className="text-sm text-muted">Nenhum vídeo salvo para este caso.</p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {jpermLinks(alg).map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={btn}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <form
+            className="mt-3 flex max-w-2xl gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (videoDraft.trim()) {
+                onSaveVideo(videoDraft.trim())
+                setVideoDraft('')
+              }
+            }}
+          >
+            <input
+              type="url"
+              value={videoDraft}
+              onChange={(e) => setVideoDraft(e.target.value)}
+              placeholder="Cole o link do YouTube (ou .mp4) do vídeo deste caso"
+              className="min-w-0 flex-1 rounded-md border border-line bg-panel px-3 py-1.5 text-sm placeholder:text-muted focus:border-accent focus:outline-none"
+            />
+            <button type="submit" className={btn}>
+              Salvar vídeo
+            </button>
+          </form>
+        </section>
 
         {/* player passo a passo */}
         <section className="border-t border-line p-5">
