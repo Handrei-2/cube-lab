@@ -1,0 +1,261 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import 'cubing/twisty'
+import type { TwistyPlayer } from 'cubing/twisty'
+import { invertAlg, parseMoves, puzzleMeta } from '../types/cube'
+import type { AlgCase, Hand } from '../types/cube'
+import { createMetronome } from '../utils/audio'
+import type { Metronome } from '../utils/audio'
+
+interface Props {
+  alg: AlgCase
+  mastered: boolean
+  onToggleMastered: () => void
+  onClose: () => void
+}
+
+const HAND_LABEL: Record<Hand, string> = { R: 'Mão direita', L: 'Mão esquerda', Both: 'Ambas as mãos' }
+const HAND_STYLE: Record<Hand, string> = {
+  R: 'border-sky-400/60 text-sky-300',
+  L: 'border-violet-400/60 text-violet-300',
+  Both: 'border-zinc-400/60 text-zinc-300',
+}
+
+function stickeringFor(c: AlgCase): string | undefined {
+  if (c.puzzle !== '3x3') return undefined
+  if (c.category.startsWith('OLL')) return 'OLL'
+  if (c.category.startsWith('PLL')) return 'PLL'
+  if (c.category.startsWith('F2L')) return 'F2L'
+  return undefined
+}
+
+const btn =
+  'rounded-md border border-line bg-raise px-3 py-1.5 text-sm text-ink transition-colors hover:border-zinc-500 disabled:hover:border-line'
+
+export default function FingertrickModal({ alg, mastered, onToggleMastered, onClose }: Props) {
+  const moves = useMemo(() => parseMoves(alg.alg), [alg.alg])
+  const setup = useMemo(() => invertAlg(alg.alg), [alg.alg])
+  const [step, setStep] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [bpm, setBpm] = useState(100)
+  const [view, setView] = useState<'2D' | '3D'>('3D')
+
+  const stepRef = useRef(0)
+  const met = useRef<Metronome | null>(null)
+  const player = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    stepRef.current = step
+  }, [step])
+
+  // metrônomo: cada batida avança um movimento
+  useEffect(() => {
+    const total = moves.length
+    const metronome = createMetronome(() => {
+      if (stepRef.current >= total) {
+        metronome.stop()
+        setPlaying(false)
+      } else {
+        stepRef.current += 1
+        setStep(stepRef.current)
+      }
+    })
+    met.current = metronome
+    return () => metronome.stop()
+  }, [moves.length])
+
+  useEffect(() => {
+    if (playing) {
+      if (stepRef.current >= moves.length) {
+        stepRef.current = 0
+        setStep(0)
+      }
+      met.current?.start(bpm)
+    } else {
+      met.current?.stop()
+    }
+    // bpm é aplicado ao vivo pelo efeito abaixo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing])
+
+  useEffect(() => {
+    met.current?.setBpm(bpm)
+  }, [bpm])
+
+  // mostra o estado após o passo atual
+  useEffect(() => {
+    const p = player.current as unknown as TwistyPlayer | null
+    p?.jumpToEnd?.({ flash: false })
+  }, [step, view])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'Escape') onClose()
+      if (e.code === 'ArrowRight') setStep((s) => Math.min(moves.length, s + 1))
+      if (e.code === 'ArrowLeft') setStep((s) => Math.max(0, s - 1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [moves.length, onClose])
+
+  const go = (n: number) => {
+    setPlaying(false)
+    stepRef.current = Math.min(moves.length, Math.max(0, n))
+    setStep(stepRef.current)
+  }
+
+  const current = step < moves.length ? alg.fingertricks[step] : undefined
+  const done = moves.slice(0, step).join(' ')
+  const stickering = stickeringFor(alg)
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:p-8" onMouseDown={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={alg.name}
+        className="w-full max-w-4xl rounded-lg border border-line bg-bg"
+        onMouseDown={(e) => e.stopPropagation()}
+      >
+        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">
+          <div>
+            <p className="text-xs text-muted">
+              {puzzleMeta(alg.puzzle).label} · {alg.category}
+            </p>
+            <h2 className="text-xl font-medium">{alg.name}</h2>
+          </div>
+          <div className="flex gap-2">
+            <button className={mastered ? 'rounded-md border border-ok bg-ok/10 px-3 py-1.5 text-sm text-ok' : btn} onClick={onToggleMastered}>
+              {mastered ? 'Dominado' : 'Marcar como dominado'}
+            </button>
+            <button className={btn} onClick={onClose}>
+              Fechar
+            </button>
+          </div>
+        </header>
+
+        <div className="grid gap-5 p-5 md:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="space-y-3">
+            <div className="rounded-lg border border-line bg-panel p-2">
+              <twisty-player
+                ref={player}
+                key={`${alg.id}-${view}`}
+                puzzle={puzzleMeta(alg.puzzle).twisty}
+                experimental-setup-alg={setup}
+                alg={done}
+                experimental-stickering={stickering}
+                visualization={view}
+                control-panel="none"
+                background="none"
+                style={{ width: '100%', height: 280 }}
+              />
+            </div>
+            <div className="flex gap-2">
+              <button className={view === '2D' ? 'rounded-md border border-accent bg-accent/10 px-3 py-1.5 text-sm text-accent' : btn} onClick={() => setView('2D')}>
+                2D
+              </button>
+              <button className={view === '3D' ? 'rounded-md border border-accent bg-accent/10 px-3 py-1.5 text-sm text-accent' : btn} onClick={() => setView('3D')}>
+                3D
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-1 text-xs text-muted">Algoritmo</h3>
+              <p className="break-words font-mono text-base leading-relaxed">{alg.alg}</p>
+              {alg.altAlg && (
+                <p className="mt-2 break-words font-mono text-sm text-muted">
+                  Alternativa: <span className="text-ink">{alg.altAlg}</span>
+                </p>
+              )}
+              {alg.setupAlg && (
+                <p className="mt-2 break-words font-mono text-sm text-muted">
+                  Setup: <span className="text-ink">{alg.setupAlg}</span>
+                </p>
+              )}
+            </div>
+
+            <div>
+              <h3 className="mb-1 text-xs text-muted">Pegada inicial</h3>
+              <p className="text-sm leading-relaxed">{alg.homeGrip}</p>
+            </div>
+
+            <div>
+              <h3 className="mb-1 text-xs text-muted">Triggers</h3>
+              {alg.triggers.length ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {alg.triggers.map((t) => (
+                    <span key={t} className="rounded-full border border-accent/50 px-2.5 py-0.5 font-mono text-xs text-accent">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-muted">Nenhum trigger conhecido neste algoritmo.</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* player passo a passo */}
+        <section className="border-t border-line p-5">
+          <div className="mb-3 flex flex-wrap gap-1.5 font-mono text-sm">
+            {moves.map((mv, i) => (
+              <button
+                key={`${mv}-${i}`}
+                onClick={() => go(i)}
+                className={`rounded border px-2 py-1 ${
+                  i === step ? 'border-accent bg-accent/15 text-accent' : i < step ? 'border-line text-muted line-through decoration-zinc-600' : 'border-line text-ink'
+                }`}
+              >
+                {mv}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-lg border border-line bg-panel p-4">
+            {current ? (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span className="font-mono text-3xl text-accent">{current.move}</span>
+                <span className={`rounded-full border px-2.5 py-0.5 text-xs ${HAND_STYLE[current.hand]}`}>{HAND_LABEL[current.hand]}</span>
+                <span className="text-sm">
+                  Dedo: <strong className="font-medium">{current.finger}</strong>
+                </span>
+                <p className="basis-full text-sm text-muted">{current.note}</p>
+              </div>
+            ) : (
+              <p className="text-sm text-muted">{moves.length ? 'Algoritmo concluído. Volte ao início para repetir.' : 'Sem movimentos.'}</p>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button className={btn} onClick={() => go(step - 1)} disabled={step === 0}>
+              Anterior
+            </button>
+            <button
+              className="rounded-md border border-accent bg-accent/10 px-4 py-1.5 text-sm text-accent"
+              onClick={() => setPlaying((p) => !p)}
+              disabled={!moves.length}
+            >
+              {playing ? 'Pausar' : 'Play'}
+            </button>
+            <button className={btn} onClick={() => go(step + 1)} disabled={step >= moves.length}>
+              Próximo
+            </button>
+            <button className={btn} onClick={() => go(0)} disabled={step === 0 && !playing}>
+              Reiniciar
+            </button>
+            <label className="ml-auto flex items-center gap-3 text-sm">
+              <span className="text-muted">BPM</span>
+              <input type="range" min={40} max={240} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} className="w-40" />
+              <span className="w-10 font-mono tabular-nums">{bpm}</span>
+            </label>
+          </div>
+          <p className="mt-3 text-xs text-muted">
+            Dedos seguem a pegada padrão do puzzle; adapte à sua. Setas ← → navegam, Esc fecha. Cada batida do metrônomo avança um movimento.
+          </p>
+        </section>
+      </div>
+    </div>
+  )
+}

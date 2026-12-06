@@ -1,0 +1,440 @@
+{
+ "ll": {
+  "perm3|flip2|501": {
+   "alg": "L R U R' U' L'",
+   "len": 6
+  },
+  "perm3|flip2|150": {
+   "alg": "L U R U' R' L'",
+   "len": 6
+  },
+  "perm3|flip0|150": {
+   "alg": "L U' L' U' L U' L'",
+   "len": 7
+  },
+  "perm3|flip0|501": {
+   "alg": "L U L' U L U L'",
+   "len": 7
+  },
+  "permid|flip2|015": {
+   "alg": "L U' R U R' U L' U'",
+   "len": 8
+  }
+ },
+ "l4e": {
+  "perm3|flips001001": {
+   "alg": "L' U L U'",
+   "len": 4
+  },
+  "perm3|flips000000": {
+   "alg": "R U R' U'",
+   "len": 4
+  },
+  "perm3|flips011000": {
+   "alg": "L' U' L U",
+   "len": 4
+  },
+  "perm3|flips101000": {
+   "alg": "R' L R L'",
+   "len": 4
+  },
+  "perm3|flips100001": {
+   "alg": "L R' L' R",
+   "len": 4
+  },
+  "perm3|flips110000": {
+   "alg": "L' B L' B' L'",
+   "len": 5
+  },
+  "perm3|flips010001": {
+   "alg": "R' B' R' B R'",
+   "len": 5
+  },
+  "perm2+2|flips100001": {
+   "alg": "L' B' U B L U'",
+   "len": 6
+  },
+  "perm2+2|flips001001": {
+   "alg": "L' B' U' B L U",
+   "len": 6
+  },
+  "perm2+2|flips110000": {
+   "alg": "R U R' L' U' L",
+   "len": 6
+  },
+  "perm2+2|flips011000": {
+   "alg": "U L' B' U' B L",
+   "len": 6
+  },
+  "perm3|flips111001": {
+   "alg": "L' B' U' B U' L U'",
+   "len": 7
+  },
+  "perm2+2|flips111001": {
+   "alg": "L B L B' U L U'",
+   "len": 7
+  },
+  "perm2+2|flips101000": {
+   "alg": "U' L' B' U' B L U'",
+   "len": 7
+  },
+  "perm2+2|flips010001": {
+   "alg": "U L' B' U B L U",
+   "len": 7
+  },
+  "perm2+2|flips000000": {
+   "alg": "R' L B' R' B R' L'",
+   "len": 7
+  },
+  "permid|flips100001": {
+   "alg": "L U' R U R' U L' U'",
+   "len": 8
+  },
+  "permid|flips011000": {
+   "alg": "R U R' U L' U' L U'",
+   "len": 8
+  },
+  "permid|flips101000": {
+   "alg": "R U' R' U L' U L U'",
+   "len": 8
+  },
+  "permid|flips001001": {
+   "alg": "L R' L' R L' U L U'",
+   "len": 8
+  },
+  "permid|flips010001": {
+   "alg": "R U' B U B' U R' U'",
+   "len": 8
+  },
+  "permid|flips110000": {
+   "alg": "B U' L U L' U B' U'",
+   "len": 8
+  },
+  "permid|flips111001": {
+   "alg": "R B U B' U R' L' U' L U'",
+   "len": 10
+  }
+ },
+ "centers": {
+  "c01231000": {
+   "alg": "L U' L' U' L U' L' U'",
+   "len": 8
+  },
+  "c01230001": {
+   "alg": "L' U L' U' L' U L' U'",
+   "len": 8
+  },
+  "c01230201": {
+   "alg": "R U' B U R' U L' U'",
+   "len": 8
+  },
+  "c01231200": {
+   "alg": "L R' L B L' R L' U'",
+   "len": 8
+  },
+  "c01230120": {
+   "alg": "R U L' U B' U' L U'",
+   "len": 8
+  },
+  "c01230210": {
+   "alg": "R' U L' U B U' L U'",
+   "len": 8
+  },
+  "c01230002": {
+   "alg": "L U L U' L U L U'",
+   "len": 8
+  },
+  "c01230102": {
+   "alg": "R U' B' U R' U L U'",
+   "len": 8
+  },
+  "c01231020": {
+   "alg": "L' B L' R L B' L U'",
+   "len": 8
+  },
+  "c01230010": {
+   "alg": "R' U R' U' R' U R' U'",
+   "len": 8
+  },
+  "c01230012": {
+   "alg": "B U' L U B' U R' U'",
+   "len": 8
+  },
+  "c01231002": {
+   "alg": "R B' R L R' B R' U'",
+   "len": 8
+  },
+  "c01230020": {
+   "alg": "R U R U' R U R U'",
+   "len": 8
+  },
+  "c01230021": {
+   "alg": "B U' L' U B' U R U'",
+   "len": 8
+  },
+  "c01230100": {
+   "alg": "B' U B' U' B' U B' U'",
+   "len": 8
+  },
+  "c01230200": {
+   "alg": "B U B U' B U B U'",
+   "len": 8
+  },
+  "c01232000": {
+   "alg": "L U L' U L U L' U",
+   "len": 8
+  },
+  "c01232100": {
+   "alg": "L R' L B' L' R L' U",
+   "len": 8
+  },
+  "c01232010": {
+   "alg": "L' B L' R' L B' L U",
+   "len": 8
+  },
+  "c01232001": {
+   "alg": "R B' R L' R' B R' U",
+   "len": 8
+  },
+  "c01230202": {
+   "alg": "R' L' R' U' B R' U' L' U'",
+   "len": 9
+  },
+  "c01230022": {
+   "alg": "B' R U' B' L' B' U' L' U'",
+   "len": 9
+  },
+  "c01231021": {
+   "alg": "R L B' U' L' B U L' U'",
+   "len": 9
+  },
+  "c01232200": {
+   "alg": "L' R' B L' R' U' R' L' U'",
+   "len": 9
+  },
+  "c01230211": {
+   "alg": "R B L' R' L U R' L' U'",
+   "len": 9
+  },
+  "c01231201": {
+   "alg": "R L U' L' B U R' L' U'",
+   "len": 9
+  },
+  "c01230220": {
+   "alg": "R' U' L' B U' L' R' L' U'",
+   "len": 9
+  },
+  "c01231210": {
+   "alg": "R' L U R' U' B R L' U'",
+   "len": 9
+  },
+  "c01231202": {
+   "alg": "B L B' R' L B R L' U'",
+   "len": 9
+  },
+  "c01232020": {
+   "alg": "L' B' U' B' L' R B' L' U'",
+   "len": 9
+  },
+  "c01232210": {
+   "alg": "B U R' B' L U B L' U'",
+   "len": 9
+  },
+  "c01232201": {
+   "alg": "R B U R' B' U B L' U'",
+   "len": 9
+  },
+  "c01230212": {
+   "alg": "B L U B' R' L B L' U'",
+   "len": 9
+  },
+  "c01232012": {
+   "alg": "B' L U B L' R' U L U'",
+   "len": 9
+  },
+  "c01231012": {
+   "alg": "R' U B R' U' B' R L U'",
+   "len": 9
+  },
+  "c01231010": {
+   "alg": "B L R L B R B L U'",
+   "len": 9
+  },
+  "c01232102": {
+   "alg": "L U B' L' R U L R' U'",
+   "len": 9
+  },
+  "c01230122": {
+   "alg": "L R U L' B' R L R' U'",
+   "len": 9
+  },
+  "c01232002": {
+   "alg": "R' B' L R' B' U' B' R' U'",
+   "len": 9
+  },
+  "c01230112": {
+   "alg": "B L R' B' R U B' R' U'",
+   "len": 9
+  },
+  "c01231102": {
+   "alg": "B' R U B' U' L B R' U'",
+   "len": 9
+  },
+  "c01231022": {
+   "alg": "L R L' B' R L B R' U'",
+   "len": 9
+  },
+  "c01232120": {
+   "alg": "L' R U L R' B' U R U'",
+   "len": 9
+  },
+  "c01231100": {
+   "alg": "L R B R L B L R U'",
+   "len": 9
+  },
+  "c01231120": {
+   "alg": "B' U L B' U' L' B R U'",
+   "len": 9
+  },
+  "c01230121": {
+   "alg": "L R B' L' B U L' B' U'",
+   "len": 9
+  },
+  "c01231220": {
+   "alg": "R B R' L' B R L B' U'",
+   "len": 9
+  },
+  "c01232021": {
+   "alg": "R U L' R' B U R B' U'",
+   "len": 9
+  },
+  "c01230221": {
+   "alg": "R B U R' L' B R B' U'",
+   "len": 9
+  },
+  "c01231001": {
+   "alg": "R B L B R L R B U'",
+   "len": 9
+  },
+  "c01232011": {
+   "alg": "R B' L' R' B L R' L' U",
+   "len": 9
+  },
+  "c01230011": {
+   "alg": "B R B U R U B L' U",
+   "len": 9
+  },
+  "c01230101": {
+   "alg": "R B' U R L R U L U",
+   "len": 9
+  },
+  "c01230110": {
+   "alg": "B' L U R U L R L U",
+   "len": 9
+  },
+  "c01232110": {
+   "alg": "B L' R' B' L R B' R' U",
+   "len": 9
+  },
+  "c01232101": {
+   "alg": "L R' B' L' R B L' B' U",
+   "len": 9
+  },
+  "c01230222": {
+   "alg": "R U' B' U' L' U B' U' L' U'",
+   "len": 10
+  },
+  "c01231211": {
+   "alg": "B R' L' R U' L R' U L' U'",
+   "len": 10
+  },
+  "c01231011": {
+   "alg": "B L' U' L R B' R U L' U'",
+   "len": 10
+  },
+  "c01232220": {
+   "alg": "L R' L' U' L' B L' R' L' U'",
+   "len": 10
+  },
+  "c01232222": {
+   "alg": "B L U' B' R' L B R' L' U'",
+   "len": 10
+  },
+  "c01231111": {
+   "alg": "R L B U' L' B U R L' U'",
+   "len": 10
+  },
+  "c01232022": {
+   "alg": "B U' R' L R B' L R L' U'",
+   "len": 10
+  },
+  "c01230111": {
+   "alg": "R U L U B' U R U L U'",
+   "len": 10
+  },
+  "c01232122": {
+   "alg": "R L' U R' L R B' U L U'",
+   "len": 10
+  },
+  "c01231112": {
+   "alg": "B' U R' B U' R B' R' L U'",
+   "len": 10
+  },
+  "c01231222": {
+   "alg": "B R B' L R' B L' R L U'",
+   "len": 10
+  },
+  "c01231110": {
+   "alg": "B' U R L' R B U' B' L U'",
+   "len": 10
+  },
+  "c01231121": {
+   "alg": "B L' B' R U' L' U B' L U'",
+   "len": 10
+  },
+  "c01231101": {
+   "alg": "L' R U' L' U B R' B L U'",
+   "len": 10
+  },
+  "c01232202": {
+   "alg": "R B' R' U' R' L R' B' R' U'",
+   "len": 10
+  },
+  "c01232221": {
+   "alg": "B R' U B' R B L' U R U'",
+   "len": 10
+  },
+  "c01232212": {
+   "alg": "L B' U L' B L R' U B U'",
+   "len": 10
+  },
+  "c01232111": {
+   "alg": "R' B' R L' B R' L B' L' U",
+   "len": 10
+  },
+  "c01232121": {
+   "alg": "R U' L B' R' U R L' U' L' U'",
+   "len": 11
+  },
+  "c01231122": {
+   "alg": "R L R' B' U L' R L' U' L' U'",
+   "len": 11
+  },
+  "c01232211": {
+   "alg": "L' B U B' R' L U' B U' L' U'",
+   "len": 11
+  },
+  "c01231212": {
+   "alg": "L' B L' U R' B' L B U' L' U'",
+   "len": 11
+  },
+  "c01231221": {
+   "alg": "B L B L U' L B' R U L' U'",
+   "len": 11
+  },
+  "c01232112": {
+   "alg": "R' U' R' L U L' B' R U' L U'",
+   "len": 11
+  }
+ }
+}

@@ -1,0 +1,148 @@
+import { useMemo, useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
+import { METHOD_LABEL, UNVERIFIED, getAlgs, getCategories } from '../data'
+import { puzzleMeta } from '../types/cube'
+import type { AlgCase, Level, PuzzleId } from '../types/cube'
+import FingertrickModal from './FingertrickModal'
+
+interface Props {
+  puzzle: PuzzleId
+  mastered: string[]
+  setMastered: Dispatch<SetStateAction<string[]>>
+}
+
+type Status = 'all' | 'mastered' | 'pending'
+
+const chip = (on: boolean) =>
+  `rounded-md border px-3 py-1.5 text-sm transition-colors ${on ? 'border-accent bg-accent/10 text-accent' : 'border-line bg-raise text-ink hover:border-zinc-500'}`
+
+export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
+  const [level, setLevel] = useState<Level>('basic')
+  const [category, setCategory] = useState('all')
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState<Status>('all')
+  const [openId, setOpenId] = useState<string | null>(null)
+
+  const all = useMemo(() => getAlgs(puzzle, level), [puzzle, level])
+  const categories = useMemo(() => getCategories(puzzle, level), [puzzle, level])
+  const cat = categories.includes(category) ? category : 'all'
+  const masteredSet = useMemo(() => new Set(mastered), [mastered])
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return all.filter((c) => {
+      if (cat !== 'all' && c.category !== cat) return false
+      if (status === 'mastered' && !masteredSet.has(c.id)) return false
+      if (status === 'pending' && masteredSet.has(c.id)) return false
+      if (q && !c.name.toLowerCase().includes(q) && !c.alg.toLowerCase().includes(q) && !(c.altAlg ?? '').toLowerCase().includes(q)) return false
+      return true
+    })
+  }, [all, cat, status, query, masteredSet])
+
+  const doneCount = all.filter((c) => masteredSet.has(c.id)).length
+  const pct = all.length ? Math.round((doneCount / all.length) * 100) : 0
+  const open: AlgCase | undefined = openId ? all.find((c) => c.id === openId) : undefined
+
+  const toggle = (id: string) => setMastered((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {(['basic', 'advanced'] as Level[]).map((l) => (
+          <button key={l} className={chip(level === l)} onClick={() => setLevel(l)}>
+            {l === 'basic' ? 'Método Básico' : 'Método Avançado'} · {METHOD_LABEL[puzzle][l]}
+          </button>
+        ))}
+      </div>
+
+      {UNVERIFIED.includes(puzzle) && (
+        <p className="rounded-md border border-accent/40 bg-accent/5 px-4 py-3 text-sm text-accent">
+          Lista de referência de {puzzleMeta(puzzle).label}: os movimentos são válidos, mas os estados resultantes não foram verificados por simulação. Confira no player e substitua pelos seus algoritmos quando precisar.
+        </p>
+      )}
+
+      <section className="rounded-lg border border-line bg-panel p-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-sm font-medium text-muted">Progresso · {METHOD_LABEL[puzzle][level]}</h2>
+          <span className="font-mono text-sm tabular-nums">
+            {doneCount}/{all.length} · {pct}%
+          </span>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-accent transition-[width]" style={{ width: `${pct}%` }} />
+        </div>
+      </section>
+
+      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_auto]">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar por nome ou notação (ex.: Sune, R U R')"
+          className="rounded-md border border-line bg-panel px-3 py-2 font-mono text-sm placeholder:text-muted focus:border-accent focus:outline-none"
+        />
+        <select
+          value={cat}
+          onChange={(e) => setCategory(e.target.value)}
+          className="rounded-md border border-line bg-panel px-3 py-2 text-sm"
+          aria-label="Filtrar por categoria"
+        >
+          <option value="all">Todas as categorias</option>
+          {categories.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        <div className="flex gap-2">
+          {(
+            [
+              ['all', 'Todos'],
+              ['pending', 'Pendentes'],
+              ['mastered', 'Dominados'],
+            ] as Array<[Status, string]>
+          ).map(([v, l]) => (
+            <button key={v} className={chip(status === v)} onClick={() => setStatus(v)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="rounded-lg border border-line bg-panel px-4 py-10 text-center text-sm text-muted">Nenhum caso com esses filtros. Limpe a busca ou troque a categoria.</p>
+      ) : (
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((c) => {
+            const ok = masteredSet.has(c.id)
+            return (
+              <li key={c.id} className={`flex flex-col rounded-lg border bg-panel p-4 ${ok ? 'border-ok/50' : 'border-line'}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-medium">{c.name}</h3>
+                    <p className="text-xs text-muted">{c.category}</p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={ok}
+                    onChange={() => toggle(c.id)}
+                    aria-label={`Marcar ${c.name} como dominado`}
+                    className="mt-1 size-4 accent-[#7dd3a8]"
+                  />
+                </div>
+                <p className="mt-3 flex-1 break-words font-mono text-sm leading-relaxed">{c.alg}</p>
+                <button className="mt-4 rounded-md border border-line bg-raise px-3 py-1.5 text-sm hover:border-zinc-500" onClick={() => setOpenId(c.id)}>
+                  Fingertricks e player
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      {open && (
+        <FingertrickModal alg={open} mastered={masteredSet.has(open.id)} onToggleMastered={() => toggle(open.id)} onClose={() => setOpenId(null)} />
+      )}
+    </div>
+  )
+}

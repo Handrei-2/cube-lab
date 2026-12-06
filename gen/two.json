@@ -1,0 +1,466 @@
+{
+ "cll": {
+  "H": [
+   {
+    "alg": "R2 U2 R' U2 R2",
+    "len": 5
+   },
+   {
+    "alg": "R2 F' U2 F2 R2 F' R2",
+    "len": 7
+   },
+   {
+    "alg": "R U2 F' R2 F' R2 F U2 R'",
+    "len": 9
+   },
+   {
+    "alg": "F2 U' F2 U' F' U2 F2 R U' R'",
+    "len": 10
+   }
+  ],
+  "U": [
+   {
+    "alg": "R F R F' U' R'",
+    "len": 6
+   },
+   {
+    "alg": "F' R F' R F R' F U R'",
+    "len": 9
+   },
+   {
+    "alg": "F2 U' F U F2 U R U2 R'",
+    "len": 9
+   },
+   {
+    "alg": "R2 F2 U F R' F R' U R'",
+    "len": 9
+   },
+   {
+    "alg": "R2 U F' U2 F U' R' U2 R'",
+    "len": 9
+   },
+   {
+    "alg": "F2 U' R U R' U F2 R U' R'",
+    "len": 10
+   }
+  ],
+  "Anti-Sune": [
+   {
+    "alg": "R U2 R' U' R U' R'",
+    "len": 7
+   },
+   {
+    "alg": "R' F R F' R U R'",
+    "len": 7
+   },
+   {
+    "alg": "F U2 F' U2 F' R U R'",
+    "len": 8
+   },
+   {
+    "alg": "F' U F R' U2 R' U2 R",
+    "len": 8
+   },
+   {
+    "alg": "R2 F R U2 F' U2 R' F' R2",
+    "len": 9
+   },
+   {
+    "alg": "R2 U F R2 F' U R2 U' R",
+    "len": 9
+   }
+  ],
+  "L": [
+   {
+    "alg": "F' U F U R U' R'",
+    "len": 7
+   },
+   {
+    "alg": "F' U2 F U2 R U R'",
+    "len": 7
+   },
+   {
+    "alg": "F R2 F' U' R2 U' R' U R2",
+    "len": 9
+   },
+   {
+    "alg": "F' U2 F U R2 U R U' R2",
+    "len": 9
+   },
+   {
+    "alg": "R' F2 R F' R' F2 R2 U' R'",
+    "len": 9
+   },
+   {
+    "alg": "R2 U' R U2 R' U2 R U' R2",
+    "len": 9
+   }
+  ],
+  "T": [
+   {
+    "alg": "F' U F U2 R U2 R'",
+    "len": 7
+   },
+   {
+    "alg": "F' U' F U R U R'",
+    "len": 7
+   },
+   {
+    "alg": "F' R F U' R U F' U R'",
+    "len": 9
+   },
+   {
+    "alg": "F2 U' F' U F2 U' R U' R'",
+    "len": 9
+   },
+   {
+    "alg": "R U2 F2 R' F' U F' U R'",
+    "len": 9
+   },
+   {
+    "alg": "R2 U2 R' U2 R' F R F' U' R'",
+    "len": 10
+   }
+  ],
+  "Sune": [
+   {
+    "alg": "R F' U' F R' U' R",
+    "len": 7
+   },
+   {
+    "alg": "R U R' U R U2 R'",
+    "len": 7
+   },
+   {
+    "alg": "F R' F' R U2 R U2 R'",
+    "len": 8
+   },
+   {
+    "alg": "F' R2 F R2 F R' U' R",
+    "len": 8
+   },
+   {
+    "alg": "R2 F R U2 F U2 R' F' R2",
+    "len": 9
+   },
+   {
+    "alg": "R2 U' F' U2 F U' R2 U R'",
+    "len": 9
+   }
+  ],
+  "Pi": [
+   {
+    "alg": "F2 U2 R' U' R2 U' F2 U' R'",
+    "len": 9
+   },
+   {
+    "alg": "R' U R2 U' R2 U' R2 U R'",
+    "len": 9
+   },
+   {
+    "alg": "R2 U R2 F' U2 F R2 U' R2",
+    "len": 9
+   },
+   {
+    "alg": "F R2 F' R U2 F' U F U R'",
+    "len": 10
+   },
+   {
+    "alg": "F U' R' F' R U2 F' R U2 R'",
+    "len": 10
+   },
+   {
+    "alg": "R' U R' F' R2 U2 F' R U R'",
+    "len": 10
+   }
+  ],
+  "Perm-Adj": [
+   {
+    "alg": "R2 F2 R' U' R F2 R' U R'",
+    "len": 9
+   }
+  ],
+  "Perm-Diag": [
+   {
+    "alg": "F2 U' R U' R' U F2 U R U R'",
+    "len": 11
+   }
+  ]
+ },
+ "pbl": {
+  "Solved/Solved": {
+   "alg": "",
+   "len": 0
+  },
+  "Diag/Diag": {
+   "alg": "R2 F2 R2",
+   "len": 3
+  },
+  "Adj/Diag": {
+   "alg": "R U' R F2 R' U R'",
+   "len": 7
+  },
+  "Diag/Adj": {
+   "alg": "R U' F U2 F' U R'",
+   "len": 7
+  },
+  "Adj/Adj": {
+   "alg": "F2 U' F2 U2 R2 U' R2",
+   "len": 7
+  },
+  "Adj/Solved": {
+   "alg": "R2 F2 R' U' R F2 R' U R'",
+   "len": 9
+  },
+  "Solved/Adj": {
+   "alg": "R2 F2 R' U' F U2 F' U R'",
+   "len": 9
+  },
+  "Solved/Diag": {
+   "alg": "F2 U' R U R F2 R U' R' U R'",
+   "len": 11
+  },
+  "Diag/Solved": {
+   "alg": "F2 U' R U' R' U F2 U R U R'",
+   "len": 11
+  }
+ },
+ "eg": {
+  "Sune": {
+   "alg": "F' U R2 F2 U R'",
+   "len": 6
+  },
+  "Anti-Sune": {
+   "alg": "F U' R2 F2 U' R",
+   "len": 6
+  },
+  "Pi": {
+   "alg": "R U' R2 F R2 U' R'",
+   "len": 7
+  },
+  "Orientada": {
+   "alg": "R U' F U2 F' U R'",
+   "len": 7
+  },
+  "U": {
+   "alg": "R2 U' R' U2 R' U2 R'",
+   "len": 7
+  },
+  "T": {
+   "alg": "F' R U2 F' U R2 U' R'",
+   "len": 8
+  },
+  "H": {
+   "alg": "R' F' R' F2 U R' U R'",
+   "len": 8
+  },
+  "L": {
+   "alg": "R U2 R F' U2 F U R'",
+   "len": 8
+  }
+ },
+ "orozco": [
+  {
+   "alg": "R U R' D R U' R' D'",
+   "moved": [
+    0,
+    4,
+    5
+   ],
+   "co": [
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "alg": "R U' R' D R U R' D'",
+   "moved": [
+    3,
+    4,
+    5
+   ],
+   "co": [
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "alg": "R U R' D' R U' R' D",
+   "moved": [
+    0,
+    4,
+    7
+   ],
+   "co": [
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "alg": "R U' R' D' R U R' D",
+   "moved": [
+    3,
+    4,
+    7
+   ],
+   "co": [
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "alg": "R' U R D R' U' R D'",
+   "moved": [
+    2,
+    4,
+    7
+   ],
+   "co": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "alg": "R' U' R D R' U R D'",
+   "moved": [
+    1,
+    4,
+    7
+   ],
+   "co": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "alg": "R' U R D' R' U' R D",
+   "moved": [
+    2,
+    6,
+    7
+   ],
+   "co": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "alg": "R' U' R D' R' U R D",
+   "moved": [
+    1,
+    6,
+    7
+   ],
+   "co": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "alg": "R U R' F R U' R' F'",
+   "moved": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "co": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "alg": "R' F R F' R' F R F'",
+   "moved": [],
+   "co": [
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "setups": {
+  "C": "U2",
+  "K": "R",
+  "Q": "R'",
+  "W": "R2",
+  "F": "F",
+  "P": "F'",
+  "U": "F2",
+  "O": "R F'",
+  "M": "R' F'",
+  "N": "R2 F'",
+  "S": "U2 L",
+  "H": "U2 B'",
+  "J": "F R",
+  "L": "F' R",
+  "I": "F2 R",
+  "X": "L F",
+  "G": "D R",
+  "V": "D R2",
+  "T": "D' F'",
+  "B": "R D' F'",
+  "D": "F R' F'"
+ },
+ "Y": "F R U' R' U' R U R' F' R U R' U' R' F R F'"
+}
