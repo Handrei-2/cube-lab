@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import TwistyView from './TwistyView'
+import TwistyView, { stickeringFor } from './TwistyView'
 import { getAlgs, getCategories } from '../data'
-import { countTurns, invertAlg, parseMoves, puzzleMeta } from '../types/cube'
+import { caseSetup, countTurns, invertAlg, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, DrillMode, DrillRecord, Level, PuzzleId } from '../types/cube'
 import { createMetronome } from '../utils/audio'
 import type { Metronome } from '../utils/audio'
@@ -230,7 +230,7 @@ function ExecMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillReco
       <aside className="space-y-3">
         {current && (
           <div className={card}>
-            <TwistyView puzzle={puzzleMeta(current.puzzle).twisty} setupAlg={invertAlg(current.alg)} height={240} />
+            <TwistyView puzzle={puzzleMeta(current.puzzle).twisty} setupAlg={caseSetup(current)} height={240} />
           </div>
         )}
         <div className={card}>
@@ -523,9 +523,22 @@ function ComboMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillRec
                   <div key={i} className="rounded-md border border-line bg-raise p-3">
                     <p className="text-xs text-muted">Etapa {i + 1} · {p.category}</p>
                     <p className="mt-1 text-lg font-medium">{p.name}</p>
+                    <div className="mt-2 overflow-hidden rounded border border-line bg-bg">
+                      <TwistyView
+                        puzzle={puzzleMeta(puzzle).twisty}
+                        setupAlg={caseSetup(p)}
+                        visualization={puzzle === '3x3' && /^(OLL|PLL)/.test(p.category) ? 'experimental-2D-LL' : '2D'}
+                        stickering={stickeringFor(p)}
+                        height={120}
+                      />
+                    </div>
                     <p className="mt-2 break-words font-mono text-sm leading-relaxed">{hide ? <span className="text-muted">oculta</span> : p.alg}</p>
                   </div>
                 ))}
+              </div>
+              <div className="mt-4 rounded-md border border-line bg-raise p-3 text-left">
+                <p className="text-xs text-muted">Embaralhamento (aplique no cubo resolvido, amarelo em cima; depois resolva as duas etapas)</p>
+                <p className="mt-1 break-words font-mono text-base leading-relaxed">{invertAlg(`${picks[0].alg} ${picks[1].alg}`)}</p>
               </div>
               <div className={`mt-5 font-mono text-6xl tabular-nums ${phase === 'running' ? 'text-accent' : ''}`}>{formatMs(elapsed)}</div>
               {tps !== null && (
@@ -550,7 +563,7 @@ function ComboMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillRec
       <aside className="space-y-3">
         {picks && (
           <div className={card}>
-            <TwistyView puzzle={puzzleMeta(puzzle).twisty} setupAlg={invertAlg(`${picks[0].alg} ${picks[1].alg}`)} height={240} />
+            <TwistyView puzzle={puzzleMeta(puzzle).twisty} setupAlg={caseSetup({ puzzle, alg: `${picks[0].alg} ${picks[1].alg}` })} height={240} />
           </div>
         )}
         <div className={card}>

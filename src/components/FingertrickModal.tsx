@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import TwistyView, { stickeringFor } from './TwistyView'
-import { invertAlg, parseMoves, puzzleMeta } from '../types/cube'
+import { algVariants, buildFingertricks, caseSetup, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, Hand } from '../types/cube'
 import { isDirectVideo, jpermLinks, youtubeEmbed } from '../data/videos'
 import { createMetronome } from '../utils/audio'
@@ -27,8 +27,12 @@ const btn =
 
 export default function FingertrickModal({ alg, mastered, onToggleMastered, onClose, videoUrl, onSaveVideo }: Props) {
   const [videoDraft, setVideoDraft] = useState('')
-  const moves = useMemo(() => parseMoves(alg.alg), [alg.alg])
-  const setup = useMemo(() => invertAlg(alg.alg), [alg.alg])
+  const variants = useMemo(() => algVariants(alg), [alg])
+  const [vi, setVi] = useState(0)
+  const algText = variants[vi] ?? alg.alg
+  const moves = useMemo(() => parseMoves(algText), [algText])
+  const fingertricks = useMemo(() => (vi === 0 ? alg.fingertricks : buildFingertricks(alg.puzzle, algText)), [alg, vi, algText])
+  const setup = useMemo(() => caseSetup(alg), [alg])
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [bpm, setBpm] = useState(100)
@@ -91,7 +95,7 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
     setStep(stepRef.current)
   }
 
-  const current = step < moves.length ? alg.fingertricks[step] : undefined
+  const current = step < moves.length ? fingertricks[step] : undefined
   const done = moves.slice(0, step).join(' ')
   const stickering = stickeringFor(alg)
 
@@ -138,13 +142,26 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
 
           <div className="space-y-4">
             <div>
-              <h3 className="mb-1 text-xs text-muted">Algoritmo</h3>
-              <p className="break-words font-mono text-base leading-relaxed">{alg.alg}</p>
-              {alg.altAlg && (
-                <p className="mt-2 break-words font-mono text-sm text-muted">
-                  Alternativa: <span className="text-ink">{alg.altAlg}</span>
-                </p>
-              )}
+              <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs text-muted">
+                  Algoritmo {variants.length > 1 ? `${vi + 1}/${variants.length}` : ''}
+                </h3>
+                {variants.length > 1 && (
+                  <button
+                    className={btn}
+                    onClick={() => {
+                      setVi((v) => (v + 1) % variants.length)
+                      setStep(0)
+                      stepRef.current = 0
+                      setPlaying(false)
+                    }}
+                  >
+                    Mudar algoritmo
+                  </button>
+                )}
+              </div>
+              <p className="break-words font-mono text-base leading-relaxed">{algText}</p>
+              {vi > 0 && <p className="mt-1 text-xs text-muted">O vídeo mostra o algoritmo principal (1/{variants.length}).</p>}
               {alg.setupAlg && (
                 <p className="mt-2 break-words font-mono text-sm text-muted">
                   Setup: <span className="text-ink">{alg.setupAlg}</span>

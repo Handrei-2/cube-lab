@@ -4,7 +4,7 @@ import { METHOD_LABEL, UNVERIFIED, getAlgs, getCategories } from '../data'
 import { VIDEOS } from '../data/videos'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { STORAGE_KEYS } from '../utils/backup'
-import { invertAlg, puzzleMeta } from '../types/cube'
+import { caseSetup, puzzleMeta } from '../types/cube'
 import type { AlgCase, Level, PuzzleId } from '../types/cube'
 import FingertrickModal from './FingertrickModal'
 import TwistyView, { stickeringFor } from './TwistyView'
@@ -28,26 +28,20 @@ function CaseThumb({ c }: { c: AlgCase }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setSeen(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '200px' },
-    )
+    // monta/desmonta conforme o card entra e sai da tela (limite de contextos WebGL)
+    const io = new IntersectionObserver((entries) => setSeen(entries.some((e) => e.isIntersecting)), { rootMargin: '150px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
   const ll = c.puzzle === '3x3' && (c.category.startsWith('OLL') || c.category.startsWith('PLL'))
+  const f2l = c.puzzle === '3x3' && c.category.startsWith('F2L')
   return (
     <div ref={ref} className="h-[130px] overflow-hidden rounded-md border border-line bg-bg">
       {seen && (
         <TwistyView
           puzzle={puzzleMeta(c.puzzle).twisty}
-          setupAlg={invertAlg(c.alg)}
-          visualization={ll ? 'experimental-2D-LL' : '2D'}
+          setupAlg={caseSetup(c)}
+          visualization={ll ? 'experimental-2D-LL' : f2l ? '3D' : '2D'}
           stickering={stickeringFor(c)}
           height={130}
         />

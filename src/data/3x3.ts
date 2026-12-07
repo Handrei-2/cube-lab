@@ -4,8 +4,127 @@ import type { AlgCase, Level } from '../types/cube'
 type Row = [string, string]
 
 const P = '3x3' as const
-const cases = (level: Level, category: string, rows: Row[]): AlgCase[] =>
-  rows.map(([name, alg]) => mk(P, level, category, name, alg))
+const cases = (level: Level, category: string, rows: Row[], alts: Record<string, string[]> = {}): AlgCase[] =>
+  rows.map(([name, alg]) => mk(P, level, category, name, alg, { alts: alts[name] }))
+
+/** Variantes mais usadas, verificadas por simulação (resolvem o mesmo caso). */
+const OLL_ALTS: Record<string, string[]> = {
+  "OLL 02": [
+    "U' F R U R' U' F' f R U R' U' f'"
+  ],
+  "OLL 03": [
+    "U' f R U R' U' f' U' F R U R' U' F'"
+  ],
+  "OLL 04": [
+    "U' f R U R' U' f' U F R U R' U' F'"
+  ],
+  "OLL 05": [
+    "R' F2 L F L' F R"
+  ],
+  "OLL 13": [
+    "r U' r' U' r U r' F' U F"
+  ],
+  "OLL 15": [
+    "U2 r' U' r R' U' R U r' U r"
+  ],
+  "OLL 17": [
+    "U2 F R' F' R2 r' U R U' R' U' M'"
+  ],
+  "OLL 21": [
+    "F R U R' U' R U R' U' R U R' U' F'"
+  ],
+  "OLL 23": [
+    "U2 R2 D R' U2 R D' R' U2 R'"
+  ],
+  "OLL 26": [
+    "U L' U' L U' L' U2 L",
+    "U' R' U' R U' R' U2 R"
+  ],
+  "OLL 32": [
+    "U2 S R U R' U' R' F R f'"
+  ],
+  "OLL 36": [
+    "U2 R' U' R U' R' U R U R B' R' B"
+  ],
+  "OLL 37": [
+    "F R' F' R U R U' R'"
+  ],
+  "OLL 43": [
+    "U' f' L' U' L U f"
+  ],
+  "OLL 44": [
+    "U2 f R U R' U' f'"
+  ],
+  "OLL 47": [
+    "F' L' U' L U L' U' L U F"
+  ],
+  "OLL 49": [
+    "U2 R B' R2 F R2 B R2 F' R"
+  ],
+  "OLL 52": [
+    "U2 R' F' U' F U' R U R' U R"
+  ],
+  "OLL 55": [
+    "U R' F R U R U' R2 F' R2 U' R' U R U R'"
+  ],
+  "OLL 56": [
+    "F R U R' U' R F' r U R' U' r'"
+  ],
+  "OLL 57": [
+    "R U R' U' r R' U R U' r'"
+  ]
+}
+
+const PLL_ALTS: Record<string, string[]> = {
+  "Aa": [
+    "U x R' U R' D2 R U' R' D2 R2 x' U'"
+  ],
+  "Ab": [
+    "U x R2 D2 R U R' D2 R U' R x' U'"
+  ],
+  "E": [
+    "x' R U' R' D R U R' D' R U R' D R U' R' D' x"
+  ],
+  "F": [
+    "U R' U2 R' d' R' F' R2 U' R' U R' F R U' F U'"
+  ],
+  "Ga": [
+    "R2 U R' U R' U' R U' R2 U' D R' U R D'"
+  ],
+  "H": [
+    "R2 U2 R U2 R2 U2 R2 U2 R U2 R2"
+  ],
+  "Ja": [
+    "U2 L' U' L F L' U' L U L F' L2 U L U'"
+  ],
+  "Na": [
+    "z U R' D R2 U' R D' U R' D R2 U' R D' z' U'"
+  ],
+  "Nb": [
+    "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+    "R' U L' U2 R U' L R' U L' U2 R U' L U' U2"
+  ],
+  "Ra": [
+    "U R U2 R' U2 R B' R' U' R U R B R2 U"
+  ],
+  "Rb": [
+    "U R2 F R U R U' R' F' R U2 R' U2 R U"
+  ],
+  "Ua": [
+    "R U' R U R U R U' R' U' R2",
+    "U2 R2 U' R' U' R U R U R U' R U2"
+  ],
+  "Ub": [
+    "R2 U R U R' U' R' U' R' U R'",
+    "U2 R' U R' U' R' U' R' U R U R2 U2"
+  ],
+  "V": [
+    "U' R' U R' d' R' F' R2 U' R' U R' F R F U"
+  ],
+  "Z": [
+    "U' M2 U M2 U M' U2 M2 U2 M'"
+  ]
+}
 
 /* ----------------------------- BÁSICO (CFOP 2-Look) ----------------------------- */
 
@@ -45,48 +164,48 @@ const BASIC_PLL: Row[] = [
 /* ----------------------------- AVANÇADO (CFOP completo) ----------------------------- */
 
 const F2L_CATS = ['F2L · Par no slot', 'F2L · Canto no slot', 'F2L · Aresta no slot', 'F2L · Ambos na camada U']
-const F2L_ROWS: Array<[number, string]> = [
-  [0, "R F U R U' R' F' U' R'"],
-  [0, "R U F R U R' U' F' R'"],
-  [0, "R2 U2 F R' F' U2 R' U2 R'"],
-  [0, "R2 U2 F R2 F' U2 R' U R'"],
-  [0, "R2 U2 R' U' R U' R' U2 R'"],
-  [1, "F' U F R U R'"],
-  [1, "F' U F2 R' F' R"],
-  [1, "F' U2 F R U2 R'"],
-  [1, "R U' R' F' U' F"],
-  [1, "F' U F U R U' R'"],
-  [1, "R U' R' F R' F' R"],
-  [2, "F' U2 F R U R'"],
-  [2, "F' U' F U R U' R'"],
-  [2, "R U R' F R' F' R"],
-  [2, "R U' R' U2 R U' R'"],
-  [2, "R U2 R' U R U R'"],
-  [2, "R2 U2 R2 U' R2 U' R2"],
-  [3, "F' U F"],
-  [3, "F' U' F"],
-  [3, "R U R'"],
-  [3, "R U' R'"],
-  [3, "F' U' F R U R'"],
-  [3, "F' U' F2 R' F' R"],
-  [3, "F' U2 F2 R' F' R"],
-  [3, "R U2 R2 F R F'"],
-  [3, "F U2 F2 U' F2 U' F'"],
-  [3, "F' U F U' F' U' F"],
-  [3, "F' U F U2 R U R'"],
-  [3, "F' U' F U' F' U' F"],
-  [3, "F' U' F U2 F' U F"],
-  [3, "F' U2 F U F' U' F"],
-  [3, "F' U2 F U' R U R'"],
-  [3, "F2 U2 F U F' U F2"],
-  [3, "R U R' U2 R U' R'"],
-  [3, "R U' R' U R U R'"],
-  [3, "R U' R' U' R U R'"],
-  [3, "R U' R' U2 F' U' F"],
-  [3, "R U2 R' U' R U R'"],
-  [3, "R U2 R' U2 R U' R'"],
-  [3, "R2 U2 F R2 F' U2 R2"],
-  [3, "R2 U2 R' U' R U' R2"],
+const F2L_ROWS: Array<[number, string, string[]]> = [
+  [0, "R F U R U' R' F' U' R'", ["F' U' R' F' U' F U R F"]],
+  [0, "R U F R U R' U' F' R'", ["F' R' U' F' U F R U F"]],
+  [0, "R2 U2 F R' F' U2 R' U2 R'", ["R U2 R U R' U R U2 R2", "F' U2 F' U2 R' F' R U2 F2", "F2 U2 F U F' U F U2 F"]],
+  [0, "R2 U2 F R2 F' U2 R' U R'", ["R U' R U2 F R2 F' U2 R2", "F' U F' U2 R' F2 R U2 F2", "F2 U2 R' F2 R U2 F U' F"]],
+  [0, "R2 U2 R' U' R U' R' U2 R'", ["R U2 R U2 F R F' U2 R2", "F2 U2 R' F R U2 F U2 F", "F' U2 F' U' F U' F' U2 F2"]],
+  [1, "F' U F R U R'", ["U R U2 R' U2 R U R'", "U2 R U R' U' R U R'", "U R U2 R' U2 R U R' U"]],
+  [1, "F' U F2 R' F' R", ["R U2 R' F' U2 F", "R U R' U F' U2 F", "R U R' U2 F' U F"]],
+  [1, "F' U2 F R U2 R'", ["R U' R' U R U' R'", "R U' R' U2 R U2 R'", "R U' R' U R U' R' U"]],
+  [1, "R U' R' F' U' F", ["R U' R' F' U' F U", "R U' R' F' U' F U'", "R U' R' F' U' F U2"]],
+  [1, "F' U F U R U' R'", ["R' U' R2 U' R2 U2 R2 U R'", "F' U F U2 R U2 R'", "F' U' F U R U R'"]],
+  [1, "R U' R' F R' F' R", ["R U R' U' F' U' F", "R U' R' U' F' U F", "R U' R' U2 F' U2 F"]],
+  [2, "F' U2 F R U R'", ["F' U2 F R U R' U", "F' U2 F R U R' U'", "F' U2 F R U R' U2"]],
+  [2, "F' U' F U R U' R'", ["F' U F U R U R'", "F' U' F U2 R U2 R'", "F' U F U R U R' U"]],
+  [2, "R U R' F R' F' R", ["R U R' U' F' U F", "R U R' U2 F' U2 F", "R U' R' U' F' U' F"]],
+  [2, "R U' R' U2 R U' R'", ["R U' R' U' R U2 R'", "R U' R' U' R U2 R' U", "R U' R' U' R U2 R' U'"]],
+  [2, "R U2 R' U R U R'", ["R U2 R' U R U R' U", "R U2 R' U R U R' U'", "R U2 R' U R U R' U2"]],
+  [2, "R2 U2 R2 U' R2 U' R2", ["R2 U2 R2 U' R2 U' R2 U", "R2 U2 R2 U' R2 U' R2 U'", "R2 U2 R2 U' R2 U' R2 U2"]],
+  [3, "F' U F", ["F' U F U", "F' U F U'", "F' U F U2"]],
+  [3, "F' U' F", ["F' U' F U", "F' U' F U'", "F' U' F U2"]],
+  [3, "R U R'", ["R U R' U", "R U R' U'", "R U R' U2"]],
+  [3, "R U' R'", ["R U' R' U", "R U' R' U'", "R U' R' U2"]],
+  [3, "F' U' F R U R'", ["R U R' U R U' R'", "R U R' U2 R U2 R'", "R U R' U R U' R' U"]],
+  [3, "F' U' F2 R' F' R", ["R U R' F' U' F", "R U R' F' U' F U", "R U R' F' U' F U'"]],
+  [3, "F' U2 F2 R' F' R", ["R U' R' F' U2 F R U R'", "R U' R2 F R F' R U' R'", "F' U2 F2 R' F' R U"]],
+  [3, "R U2 R2 F R F'", ["R U2 R' U R U' R'", "R U2 R' U2 R U2 R'", "R U2 R' U R U' R' U"]],
+  [3, "F U2 F2 U' F2 U' F'", ["U' R U2 R' U F' U' F", "R' U' R F' U' R' U2 R F", "U' R U2 R' U F' U' F U"]],
+  [3, "F' U F U' F' U' F", ["F U R U' R' F2 U' F", "F U R U' R' F2 U' F U", "F U R U' R' F2 U' F U'"]],
+  [3, "F' U F U2 R U R'", ["R U' R U2 R2 U' R2 U' R2", "F' U F U2 R U R' U", "F' U F U2 R U R' U'"]],
+  [3, "F' U' F U' F' U' F", ["R U R' U2 F' U' F", "R U R' U2 F' U' F U", "R U R' U2 F' U' F U'"]],
+  [3, "F' U' F U2 F' U F", ["U F R' F' R U2 R U R'", "U R' F' U' F U R2 U' R'", "U' R' U' R F R' F' U R"]],
+  [3, "F' U2 F U F' U' F", ["U2 F2 U2 R' F' R U2 F2", "R' F R F2 U2 F R U2 R'", "U2 F2 U2 R' F' R U2 F2 U"]],
+  [3, "F' U2 F U' R U R'", ["U' R' U2 R2 U R2 U R", "R U2 R U R2 U R2 U2 R2", "U' R' U2 R2 U R2 U R U"]],
+  [3, "F2 U2 F U F' U F2", ["F' R' U2 R U R' U R F", "R2 U2 F R' F' U2 R' U R'", "F2 U2 F U F' U F2 U"]],
+  [3, "R U R' U2 R U' R'", ["R U R' U' R U2 R'", "R U R' U' R U2 R' U", "R U R' U' R U2 R' U'"]],
+  [3, "R U' R' U R U R'", ["R U' R' U R U R' U", "R U' R' U R U R' U'", "R U' R' U R U R' U2"]],
+  [3, "R U' R' U' R U R'", ["R U' R' U' R U R' U", "R U' R' U' R U R' U'", "R U' R' U' R U R' U2"]],
+  [3, "R U' R' U2 F' U' F", ["R U' R' U2 F' U' F U", "R U' R' U2 F' U' F U'", "R U' R' U2 F' U' F U2"]],
+  [3, "R U2 R' U' R U R'", ["R U2 R' U' R U R' U", "R U2 R' U' R U R' U'", "R U2 R' U' R U R' U2"]],
+  [3, "R U2 R' U2 R U' R'", ["R U2 R' U' R U2 R'", "R U2 R' U' R U2 R' U", "R U2 R' U' R U2 R' U'"]],
+  [3, "R2 U2 F R2 F' U2 R2", ["R2 U2 F R2 F' U2 R2 U", "R2 U2 F R2 F' U2 R2 U'", "R2 U2 F R2 F' U2 R2 U2"]],
+  [3, "R2 U2 R' U' R U' R2", ["R2 U2 R' U' R U' R2 U", "R2 U2 R' U' R U' R2 U'", "R2 U2 R' U' R U' R2 U2"]],
 ]
 
 const OLL_ROWS: Row[] = [
@@ -177,8 +296,8 @@ export const algs3x3: AlgCase[] = [
   ...cases('basic', 'F2L Intuitivo', BASIC_F2L),
   ...cases('basic', 'OLL · Cruz', BASIC_OLL_CROSS),
   ...cases('basic', 'OLL · OCLL', BASIC_OCLL),
-  ...cases('basic', 'PLL · 2-Look', BASIC_PLL),
-  ...F2L_ROWS.map(([type, alg], i) => mk(P, 'advanced', F2L_CATS[type], `F2L ${String(i + 1).padStart(2, '0')}`, alg)),
-  ...cases('advanced', 'OLL', OLL_ROWS),
-  ...cases('advanced', 'PLL', PLL_ROWS),
+  ...cases('basic', 'PLL · 2-Look', BASIC_PLL, PLL_ALTS),
+  ...F2L_ROWS.map(([type, alg, alts], i) => mk(P, 'advanced', F2L_CATS[type], `F2L ${String(i + 1).padStart(2, '0')}`, alg, { alts })),
+  ...cases('advanced', 'OLL', OLL_ROWS, OLL_ALTS),
+  ...cases('advanced', 'PLL', PLL_ROWS, PLL_ALTS),
 ]

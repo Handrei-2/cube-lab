@@ -53,6 +53,8 @@ export interface AlgCase {
   name: string
   alg: string
   altAlg?: string
+  /** variantes extras mais usadas (resolvem o mesmo caso) */
+  altAlgs?: string[]
   setupAlg?: string
   homeGrip: string
   triggers: string[]
@@ -130,6 +132,17 @@ export function invertAlg(alg: string): string {
 
 export function countTurns(alg: string): number {
   return parseMoves(alg).filter((m) => !/^[xyz](2|')?$/.test(m)).length
+}
+
+/** Todas as variantes de um caso: principal, extras e a alternativa antiga. */
+export function algVariants(c: AlgCase): string[] {
+  return [...new Set([c.alg, ...(c.altAlgs ?? []), ...(c.altAlg ? [c.altAlg] : [])])]
+}
+
+/** Cubos 3x3/2x2 são exibidos no padrão amarelo em cima, branco embaixo (rotação z2). */
+export function caseSetup(c: { puzzle: PuzzleId; alg: string }): string {
+  const base = invertAlg(c.alg)
+  return c.puzzle === '3x3' || c.puzzle === '2x2' || c.puzzle === '2x2-bld' ? `z2 ${base}` : base
 }
 
 export const slug = (s: string): string =>
@@ -348,6 +361,7 @@ export const HOME_GRIP: Record<PuzzleId, string> = {
 
 export interface MkOptions {
   alt?: string
+  alts?: string[]
   setup?: string
   grip?: string
   triggers?: string[]
@@ -369,6 +383,7 @@ export function mk(
     name,
     alg,
     altAlg: opts.alt,
+    altAlgs: opts.alts && opts.alts.length ? opts.alts : undefined,
     setupAlg: opts.setup,
     homeGrip: opts.grip ?? HOME_GRIP[puzzle],
     triggers: opts.triggers ?? detectTriggers(puzzle, alg),

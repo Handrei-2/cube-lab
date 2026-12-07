@@ -56,11 +56,12 @@ export default function TwistyView({ puzzle, alg = '', setupAlg = '', visualizat
   return <div ref={host} style={{ width: '100%', height }} />
 }
 
-/** Stickering do cubing.js para destacar só as peças relevantes do caso (3x3). */
-export function stickeringFor(c: AlgCase): string | undefined {
-  if (c.puzzle !== '3x3') return undefined
-  if (c.category.startsWith('OLL')) return 'OLL'
-  if (c.category.startsWith('PLL')) return 'PLL'
-  if (c.category.startsWith('F2L')) return 'F2L'
+/**
+ * O stickering do cubing.js identifica as peças pela orientação padrão (branco em cima).
+ * Como exibimos amarelo em cima (z2), ele destacaria as camadas erradas, então ficamos
+ * com o cubo completo colorido.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function stickeringFor(_c: AlgCase): string | undefined {
   return undefined
 }
