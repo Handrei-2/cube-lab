@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { METHOD_LABEL, UNVERIFIED, getAlgs, getCategories } from '../data'
-import { VIDEOS } from '../data/videos'
+import { VIDEOS, diagramFor } from '../data/videos'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { STORAGE_KEYS } from '../utils/backup'
 import { caseSetup, puzzleMeta } from '../types/cube'
@@ -166,7 +166,13 @@ export default function AlgLibrary({ puzzle, mastered, setMastered }: Props) {
                   />
                 </div>
                 <div className="mt-3">
-                  <CaseThumb c={c} />
+                  {diagramFor(c) ? (
+                    <div className="flex h-[150px] items-center justify-center overflow-hidden rounded-md border border-line bg-bg">
+                      <img src={diagramFor(c)} alt={`Diagrama de ${c.name}`} loading="lazy" className="h-full w-auto rounded" />
+                    </div>
+                  ) : (
+                    <CaseThumb c={c} />
+                  )}
                 </div>
                 <p className="mt-3 flex-1 break-words font-mono text-sm leading-relaxed">{c.alg}</p>
                 <button className="mt-4 rounded-md border border-line bg-raise px-3 py-1.5 text-sm hover:border-zinc-500" onClick={() => setOpenId(c.id)}>

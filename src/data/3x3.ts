@@ -10,16 +10,24 @@ const cases = (level: Level, category: string, rows: Row[], alts: Record<string,
 /** Variantes mais usadas, verificadas por simulação (resolvem o mesmo caso). */
 const OLL_ALTS: Record<string, string[]> = {
   "OLL 02": [
+    "r U r' U2 R U2 R' U2 r U' r'",
     "U' F R U R' U' F' f R U R' U' f'"
   ],
   "OLL 03": [
     "U' f R U R' U' f' U' F R U R' U' F'"
   ],
   "OLL 04": [
+    "M U' r U2 r' U' R U' R' M'",
     "U' f R U R' U' f' U F R U R' U' F'"
   ],
   "OLL 05": [
     "R' F2 L F L' F R"
+  ],
+  "OLL 10": [
+    "U' R U R' U R' F R F' R U2 R'"
+  ],
+  "OLL 11": [
+    "r U R' U R' F R F' R U2 r'"
   ],
   "OLL 13": [
     "r U' r' U' r U r' F' U F"
@@ -28,26 +36,50 @@ const OLL_ALTS: Record<string, string[]> = {
     "U2 r' U' r R' U' R U r' U r"
   ],
   "OLL 17": [
-    "U2 F R' F' R2 r' U R U' R' U' M'"
+    "U2 R U R' U R' F R F' U2 R' F R F'",
+    "U2 U2 F R' F' R2 r' U R U' R' U' M'"
   ],
   "OLL 21": [
-    "F R U R' U' R U R' U' R U R' U' F'"
+    "U R U2 R' U' R U R' U' R U' R'",
+    "U F R U R' U' R U R' U' R U R' U' F'"
   ],
   "OLL 23": [
-    "U2 R2 D R' U2 R D' R' U2 R'"
+    "U2 R2 D' R U2 R' D R U2 R",
+    "U2 U2 R2 D R' U2 R D' R' U2 R'"
+  ],
+  "OLL 25": [
+    "U F' r U R' U' r' F R"
   ],
   "OLL 26": [
     "U L' U' L U' L' U2 L",
     "U' R' U' R U' R' U2 R"
   ],
+  "OLL 29": [
+    "R U R' U' R U' R' F' U' F R U R'"
+  ],
+  "OLL 30": [
+    "U' F R' F R2 U' R' U' R U R' F2"
+  ],
   "OLL 32": [
     "U2 S R U R' U' R' F R f'"
+  ],
+  "OLL 34": [
+    "U R U R2 U' R' F R U R U' F'"
   ],
   "OLL 36": [
     "U2 R' U' R U' R' U R U R B' R' B"
   ],
   "OLL 37": [
-    "F R' F' R U R U' R'"
+    "F R U' R' U' R U R' F'"
+  ],
+  "OLL 39": [
+    "U2 L F' L' U' L U F U' L'"
+  ],
+  "OLL 40": [
+    "U2 R' F R U R' U' F' U R"
+  ],
+  "OLL 42": [
+    "U' R' U' R U' R' U2 R F R U R' U' F'"
   ],
   "OLL 43": [
     "U' f' L' U' L U f"
@@ -56,18 +88,28 @@ const OLL_ALTS: Record<string, string[]> = {
     "U2 f R U R' U' f'"
   ],
   "OLL 47": [
-    "F' L' U' L U L' U' L U F"
+    "U R' U' R' F R F' R' F R F' U R",
+    "U F' L' U' L U L' U' L U F"
   ],
   "OLL 49": [
     "U2 R B' R2 F R2 B R2 F' R"
   ],
+  "OLL 50": [
+    "U2 r' U r2 U' r2 U' r2 U r'"
+  ],
   "OLL 52": [
-    "U2 R' F' U' F U' R U R' U R"
+    "U2 R U R' U R U' B U' B' R'",
+    "U2 U2 R' F' U' F U' R U R' U R"
+  ],
+  "OLL 53": [
+    "U2 r' U' R U' R' U R U' R' U2 r"
   ],
   "OLL 55": [
-    "U R' F R U R U' R2 F' R2 U' R' U R U R'"
+    "U R U2 R2 U' R U' R' U2 F R F'",
+    "U U R' F R U R U' R2 F' R2 U' R' U R U R'"
   ],
   "OLL 56": [
+    "r U r' U R U' R' U R U' R' r U' r'",
     "F R U R' U' R F' r U R' U' r'"
   ],
   "OLL 57": [
@@ -76,6 +118,21 @@ const OLL_ALTS: Record<string, string[]> = {
 }
 
 const PLL_ALTS: Record<string, string[]> = {
+  "Ua": [
+    "R U' R U R U R U' R' U' R2",
+    "U2 R2 U' R' U' R U R U R U' R U2"
+  ],
+  "Ub": [
+    "R2 U R U R' U' R' U' R' U R'",
+    "U2 R' U R' U' R' U' R' U R U R2 U2"
+  ],
+  "H": [
+    "R2 U2 R U2 R2 U2 R2 U2 R U2 R2"
+  ],
+  "Z": [
+    "M' U M2 U M2 U M' U2 M2",
+    "U' M2 U M2 U M' U2 M2 U2 M'"
+  ],
   "Aa": [
     "U x R' U R' D2 R U' R' D2 R2 x' U'"
   ],
@@ -88,14 +145,19 @@ const PLL_ALTS: Record<string, string[]> = {
   "F": [
     "U R' U2 R' d' R' F' R2 U' R' U R' F R U' F U'"
   ],
-  "Ga": [
-    "R2 U R' U R' U' R U' R2 U' D R' U R D'"
-  ],
-  "H": [
-    "R2 U2 R U2 R2 U2 R2 U2 R U2 R2"
-  ],
   "Ja": [
     "U2 L' U' L F L' U' L U L F' L2 U L U'"
+  ],
+  "Ra": [
+    "U R U2 R' U2 R B' R' U' R U R B R2 U"
+  ],
+  "Rb": [
+    "U' R' U2 R U2 R' F R U R' U' R' F' R2 U'",
+    "U' U R2 F R U R U' R' F' R U2 R' U2 R U U'"
+  ],
+  "V": [
+    "U' R' U R' U' y R' F' R2 U' R' U R' F R F U",
+    "U' R' U R' d' R' F' R2 U' R' U R' F R F U"
   ],
   "Na": [
     "z U R' D R2 U' R D' U R' D R2 U' R D' z' U'"
@@ -104,25 +166,12 @@ const PLL_ALTS: Record<string, string[]> = {
     "R' U R U' R' F' U' F R U R' F R' F' R U' R",
     "R' U L' U2 R U' L R' U L' U2 R U' L U' U2"
   ],
-  "Ra": [
-    "U R U2 R' U2 R B' R' U' R U R B R2 U"
+  "Ga": [
+    "R2 U R' U R' U' R U' R2 D U' R' U R D'"
   ],
-  "Rb": [
-    "U R2 F R U R U' R' F' R U2 R' U2 R U"
-  ],
-  "Ua": [
-    "R U' R U R U R U' R' U' R2",
-    "U2 R2 U' R' U' R U R U R U' R U2"
-  ],
-  "Ub": [
-    "R2 U R U R' U' R' U' R' U R'",
-    "U2 R' U R' U' R' U' R' U R U R2 U2"
-  ],
-  "V": [
-    "U' R' U R' d' R' F' R2 U' R' U R' F R F U"
-  ],
-  "Z": [
-    "U' M2 U M2 U M' U2 M2 U2 M'"
+  "Gc": [
+    "R2 U' R U' R U R' U R2 D' U R U' R' D",
+    "U2 R2 F2 R U2 R U2 R' F R U R' U' R' F R2 U'"
   ]
 }
 
@@ -157,8 +206,8 @@ const BASIC_PLL: Row[] = [
   ['E', "x' L' U L D' L' U' L D L' U' L D' L' U L D x"],
   ['Ua', "M2 U M U2 M' U M2"],
   ['Ub', "M2 U' M U2 M' U' M2"],
-  ['H', 'M2 U M2 U2 M2 U M2'],
-  ['Z', "M' U M2 U M2 U M' U2 M2"],
+  ['H', "M2 U M2 U2 M2 U M2"],
+  ['Z', "M U M2 U M2 U M U2 M2"],
 ]
 
 /* ----------------------------- AVANÇADO (CFOP completo) ----------------------------- */
@@ -210,61 +259,61 @@ const F2L_ROWS: Array<[number, string, string[]]> = [
 
 const OLL_ROWS: Row[] = [
   ['OLL 01', "R U2 R2 F R F' U2 R' F R F'"],
-  ['OLL 02', "r U r' U2 R U2 R' U2 r U' r'"],
+  ['OLL 02', "L F L' U2 R U2 R' U2 L F' L'"],
   ['OLL 03', "r' R2 U R' U r U2 r' U M'"],
-  ['OLL 04', "M U' r U2 r' U' R U' R' M'"],
+  ['OLL 04', "l L2 U' L U' l' U2 l U' M'"],
   ['OLL 05', "l' U2 L U L' U l"],
   ['OLL 06', "r U2 R' U' R U' r'"],
   ['OLL 07', "r U R' U R U2 r'"],
   ['OLL 08', "l' U' L U' L' U2 l"],
   ['OLL 09', "R U R' U' R' F R2 U R' U' F'"],
-  ['OLL 10', "R U R' U R' F R F' R U2 R'"],
-  ['OLL 11', "r U R' U R' F R F' R U2 r'"],
+  ['OLL 10', "r R2 U2 R U R' U R U R r'"],
+  ['OLL 11', "S' U2 R U R' U R U2 R' S"],
   ['OLL 12', "M' R' U' R U' R' U2 R U' R r'"],
   ['OLL 13', "F U R U' R2 F' R U R U' R'"],
   ['OLL 14', "R' F R U R' F' R F U' F'"],
   ['OLL 15', "l' U' l L' U' L U l' U l"],
   ['OLL 16', "r U r' R U R' U' r U' r'"],
-  ['OLL 17', "R U R' U R' F R F' U2 R' F R F'"],
+  ['OLL 17', "F R' F' R2 r' U R U' R' U' M'"],
   ['OLL 18', "r U R' U R U2 r2 U' R U' R' U2 r"],
   ['OLL 19', "r' R U R U R' U' M' R' F R F'"],
   ['OLL 20', "r U R' U' M2 U R U' R' U' M'"],
-  ['OLL 21', "R U2 R' U' R U R' U' R U' R'"],
+  ['OLL 21', "R U R' U R U' R' U R U2 R'"],
   ['OLL 22', "R U2 R2 U' R2 U' R2 U2 R"],
-  ['OLL 23', "R2 D' R U2 R' D R U2 R"],
+  ['OLL 23', "R2 D R' U2 R D' R' U2 R'"],
   ['OLL 24', "r U R' U' r' F R F'"],
-  ['OLL 25', "F' r U R' U' r' F R"],
+  ['OLL 25', "F R' F' r U R U' r'"],
   ['OLL 26', "R U2 R' U' R U' R'"],
   ['OLL 27', "R U R' U R U2 R'"],
   ['OLL 28', "r U R' U' r' R U R U' R'"],
-  ['OLL 29', "R U R' U' R U' R' F' U' F R U R'"],
-  ['OLL 30', "F R' F R2 U' R' U' R U R' F2"],
+  ['OLL 29', "l D l' U l D' l2 U l U' l' U' l"],
+  ['OLL 30', "r' D' r U' r' D r2 U' r' U r U r'"],
   ['OLL 31', "R' U' F U R U' R' F' R"],
   ['OLL 32', "L U F' U' L' U L F L'"],
   ['OLL 33', "R U R' U' R' F R F'"],
-  ['OLL 34', "R U R2 U' R' F R U R U' F'"],
+  ['OLL 34', "f R f' U' r' U' R U M'"],
   ['OLL 35', "R U2 R2 F R F' R U2 R'"],
   ['OLL 36', "L' U' L U' L' U L U L F' L' F"],
-  ['OLL 37', "F R U' R' U' R U R' F'"],
+  ['OLL 37', "F R' F' R U R U' R'"],
   ['OLL 38', "R U R' U R U' R' U' R' F R F'"],
-  ['OLL 39', "L F' L' U' L U F U' L'"],
-  ['OLL 40', "R' F R U R' U' F' U R"],
+  ['OLL 39', "f' L F L' U' L' U L S"],
+  ['OLL 40', "f R' F' R U R U' R' S'"],
   ['OLL 41', "R U R' U R U2 R' F R U R' U' F'"],
-  ['OLL 42', "R' U' R U' R' U2 R F R U R' U' F'"],
+  ['OLL 42', "R' F R F' R' F R F' R U R' U' R U R'"],
   ['OLL 43', "R' U' F' U F R"],
   ['OLL 44', "F U R U' R' F'"],
   ['OLL 45', "F R U R' U' F'"],
   ['OLL 46', "R' U' R' F R F' U R"],
-  ['OLL 47', "R' U' R' F R F' R' F R F' U R"],
+  ['OLL 47', "F R' F' R U2 R U' R' U R U2 R'"],
   ['OLL 48', "F R U R' U' R U R' U' F'"],
   ['OLL 49', "r U' r2 U r2 U r2 U' r"],
-  ['OLL 50', "r' U r2 U' r2 U' r2 U r'"],
+  ['OLL 50', "l' U l2 U' l2 U' l2 U l'"],
   ['OLL 51', "F U R U' R' U R U' R' F'"],
-  ['OLL 52', "R U R' U R U' B U' B' R'"],
-  ['OLL 53', "r' U' R U' R' U R U' R' U2 r"],
+  ['OLL 52', "R' F' U' F U' R U R' U R"],
+  ['OLL 53', "l' U' L U' L' U L U' L' U2 l"],
   ['OLL 54', "r U R' U R U' R' U R U2 r'"],
-  ['OLL 55', "R U2 R2 U' R U' R' U2 F R F'"],
-  ['OLL 56', "r U r' U R U' R' U R U' R' r U' r'"],
+  ['OLL 55', "R' F U R U' R2 F' R2 U R' U' R"],
+  ['OLL 56', "r U r' U R U' R' U R U' M' U' r'"],
   ['OLL 57', "R U R' U' M' U R U' r'"],
 ]
 
@@ -273,23 +322,23 @@ const PLL_ROWS: Row[] = [
   ['Ab', "x L U' L D2 L' U L D2 L2 x'"],
   ['E', "x' L' U L D' L' U' L D L' U' L D' L' U L D x"],
   ['F', "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R"],
-  ['Ga', "R2 U R' U R' U' R U' R2 D U' R' U R D'"],
+  ['Ga', "R2 U R' U R' U' R U' R2 U' D R' U R D'"],
   ['Gb', "R' U' R U D' R2 U R' U R U' R U' R2 D"],
-  ['Gc', "R2 U' R U' R U R' U R2 D' U R U' R' D"],
+  ['Gc', "R2 U' R U' R U R' U R2 U D' R U' R' D"],
   ['Gd', "R U R' U' D R2 U' R U' R' U R' U R2 D'"],
-  ['H', 'M2 U M2 U2 M2 U M2'],
+  ['H', "M2 U M2 U2 M2 U M2"],
   ['Ja', "x R2 F R F' R U2 r' U r U2 x'"],
   ['Jb', "R U R' F' R U R' U' R' F R2 U' R'"],
   ['Na', "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"],
   ['Nb', "r' D' F r U' r' F' D r2 U r' U' r' F r F'"],
   ['Ra', "R U' R' U' R U R D R' U' R D' R' U2 R'"],
-  ['Rb', "R' U2 R U2 R' F R U R' U' R' F' R2"],
+  ['Rb', "R2 F R U R U' R' F' R U2 R' U2 R"],
   ['T', "R U R' U' R' F R2 U' R' U' R U R' F'"],
   ['Ua', "M2 U M U2 M' U M2"],
   ['Ub', "M2 U' M U2 M' U' M2"],
-  ['V', "R' U R' U' y R' F' R2 U' R' U R' F R F"],
+  ['V', "R U' R U R' D R D' R U' D R2 U R2 D' R2"],
   ['Y', "F R U' R' U' R U R' F' R U R' U' R' F R F'"],
-  ['Z', "M' U M2 U M2 U M' U2 M2"],
+  ['Z', "M U M2 U M2 U M U2 M2"],
 ]
 
 export const algs3x3: AlgCase[] = [

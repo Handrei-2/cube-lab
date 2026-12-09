@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import TwistyView, { stickeringFor } from './TwistyView'
 import { algVariants, buildFingertricks, caseSetup, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, Hand } from '../types/cube'
-import { isDirectVideo, jpermLinks, youtubeEmbed } from '../data/videos'
+import { diagramFor, isDirectVideo, jpermLinks, youtubeEmbed } from '../data/videos'
 import { createMetronome } from '../utils/audio'
 import type { Metronome } from '../utils/audio'
 
@@ -127,6 +127,11 @@ export default function FingertrickModal({ alg, mastered, onToggleMastered, onCl
 
         <div className="grid gap-5 p-5 md:grid-cols-[320px_minmax(0,1fr)]">
           <div className="space-y-3">
+            {diagramFor(alg) && (
+              <div className="flex justify-center overflow-hidden rounded-lg border border-line bg-bg">
+                <img src={diagramFor(alg)} alt={`Diagrama de ${alg.name}`} className="h-44 w-auto rounded" />
+              </div>
+            )}
             <div className="rounded-lg border border-line bg-panel p-2">
               <TwistyView puzzle={puzzleMeta(alg.puzzle).twisty} setupAlg={setup} alg={done} stickering={stickering} visualization={view} height={280} />
             </div>

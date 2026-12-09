@@ -49,3 +49,10 @@ export function jpermLinks(c: AlgCase): Array<{ label: string; href: string }> {
     { label: 'Guia de fingertricks do J Perm', href: 'https://jperm.net/3x3/fingertricks' },
   ]
 }
+
+/** Imagem do diagrama do caso, extraída do próprio vídeo (public/diagrams). */
+export function diagramFor(c: AlgCase): string | undefined {
+  const url = VIDEOS[c.id]
+  if (!url || !url.includes('/videos/')) return undefined
+  return url.replace('/videos/', '/diagrams/').replace(/\.mp4$/, '.webp')
+}

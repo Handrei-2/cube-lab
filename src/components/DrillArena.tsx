@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import TwistyView, { stickeringFor } from './TwistyView'
+import TwistyView from './TwistyView'
 import { getAlgs, getCategories } from '../data'
+import { diagramFor } from '../data/videos'
 import { caseSetup, countTurns, invertAlg, parseMoves, puzzleMeta } from '../types/cube'
 import type { AlgCase, DrillMode, DrillRecord, Level, PuzzleId } from '../types/cube'
 import { createMetronome } from '../utils/audio'
@@ -523,15 +524,15 @@ function ComboMode({ puzzle, drills, add }: { puzzle: PuzzleId; drills: DrillRec
                   <div key={i} className="rounded-md border border-line bg-raise p-3">
                     <p className="text-xs text-muted">Etapa {i + 1} · {p.category}</p>
                     <p className="mt-1 text-lg font-medium">{p.name}</p>
-                    <div className="mt-2 overflow-hidden rounded border border-line bg-bg">
-                      <TwistyView
-                        puzzle={puzzleMeta(puzzle).twisty}
-                        setupAlg={caseSetup(p)}
-                        visualization={puzzle === '3x3' && /^(OLL|PLL)/.test(p.category) ? 'experimental-2D-LL' : '2D'}
-                        stickering={stickeringFor(p)}
-                        height={120}
-                      />
-                    </div>
+                    {diagramFor(p) ? (
+                      <div className="mt-2 flex h-[150px] items-center justify-center overflow-hidden rounded border border-line bg-bg">
+                        <img src={diagramFor(p)} alt={`Diagrama de ${p.name}`} className="h-full w-auto rounded" />
+                      </div>
+                    ) : (
+                      <div className="mt-2 overflow-hidden rounded border border-line bg-bg">
+                        <TwistyView puzzle={puzzleMeta(puzzle).twisty} setupAlg={caseSetup(p)} visualization="2D" height={120} />
+                      </div>
+                    )}
                     <p className="mt-2 break-words font-mono text-sm leading-relaxed">{hide ? <span className="text-muted">oculta</span> : p.alg}</p>
                   </div>
                 ))}
